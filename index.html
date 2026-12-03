@@ -39,29 +39,29 @@
       display: none !important;
     }
 
-    /* ================= LOGIN GATE ================= */
+    /* ================= LOGIN & AKTIVASI OTOMATIS ================= */
     .login-wrapper {
-      max-width: 440px;
-      margin: 40px auto;
+      max-width: 460px;
+      margin: 28px auto;
       background: #ffffff;
       border: 2px solid #bfdbfe;
       border-radius: 24px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       box-shadow: 0 18px 40px rgba(30, 58, 138, 0.12);
       text-align: center;
     }
 
     .login-logo {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 20px;
       background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
       color: #ffffff;
-      font-size: 34px;
+      font-size: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
     }
 
@@ -73,15 +73,33 @@
     }
 
     .login-wrapper p {
-      margin: 0 0 18px;
-      font-size: 13.5px;
+      margin: 0 0 14px;
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
     }
 
+    .slot-badge {
+      display: inline-block;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .slot-badge.full {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
     .login-field {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .login-field label {
@@ -89,15 +107,15 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .login-field input {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border: 2px solid #93c5fd;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-family: inherit;
     }
 
@@ -110,6 +128,48 @@
       font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 12px;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .buy-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
+      text-align: center;
+    }
+
+    .buy-box-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .buy-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-buy-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #ffffff;
+      background: #16a34a;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-buy-link.alt {
+      background: #7c3aed;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
     }
 
     /* ================= HEADER & NAV ================= */
@@ -588,9 +648,7 @@
     }
 
     .admin-list {
-      margin-top: 12px;
-      max-height: 160px;
-      overflow-y: auto;
+      margin-top: 10px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 8px;
@@ -627,18 +685,38 @@
   </style>
 </head>
 <body>
-  <!-- ================= GERBANG LOGIN PEMBELI ================= -->
+  <!-- ================= GERBANG LOGIN & AKTIVASI OTOMATIS (MAKS 3 AKUN) ================= -->
   <div class="login-wrapper" id="loginGate">
     <div class="login-logo">🎓</div>
     <h1>Belajar For Kids Pro</h1>
-    <p>Aplikasi Belajar Menulis, Ejaan & Membaca 1.000+ Kata, Berhitung (+ − × ÷), serta Quiz Interaktif HP & Tablet.</p>
+    <p>Masuk menggunakan <strong>Email Pembelian</strong> Anda. Sistem otomatis mendaftarkan email pembeli (maksimal <strong>3 akun</strong> per lisensi).</p>
+
+    <div class="slot-badge" id="slotStatusBadge">🔒 Kuota Lisensi: 0 / 3 Akun Terdaftar</div>
+
     <div class="login-error hidden" id="loginErrorBox"></div>
+
     <div class="login-field">
-      <label for="loginEmailInput">Email Pembeli Terdaftar / Kode Akses</label>
-      <input type="text" id="loginEmailInput" placeholder="Masukkan email pembelian atau kode akses..." />
+      <label for="loginEmailInput">Email Pembelian Anda</label>
+      <input type="email" id="loginEmailInput" placeholder="contoh: namaanda@gmail.com" autocomplete="email" />
     </div>
-    <button type="button" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">🔓 Mulai Belajar Sekarang</button>
-    <p style="margin-top:14px;font-size:11.5px;color:#64748b;">Lisensi Resmi • Belajar For Kids Pro</p>
+
+    <div class="login-field" id="activationCodeGroup">
+      <label for="loginActivationCode">Kode Aktivasi Pembelian (Wajib untuk pendaftaran akun baru)</label>
+      <input type="text" id="loginActivationCode" placeholder="Masukkan kode dari panduan pembelian..." />
+      <div style="font-size:11px;color:#64748b;margin-top:4px;">
+        *Jika email Anda sudah pernah diaktifkan di sini, kolom kode boleh dikosongkan.
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">🔓 Aktifkan & Masuk Aplikasi</button>
+
+    <div class="buy-box" id="purchaseCtaBox">
+      <div class="buy-box-title">Belum punya lisensi atau kuota 3 akun sudah penuh? Beli resmi di:</div>
+      <div class="buy-links">
+        <a href="https://lynk.id/riadi401" target="_blank" rel="noopener" class="btn-buy-link">🛒 Beli via Lynk.id</a>
+        <a href="https://winme.id/jayaraya1" target="_blank" rel="noopener" class="btn-buy-link alt">🛍️ Beli via Winme</a>
+      </div>
+    </div>
   </div>
 
   <!-- ================= APLIKASI UTAMA ================= -->
@@ -649,21 +727,23 @@
         <p>Belajar Menulis, Ejaan & Membaca 1.000+ Kata per Jenjang, Berhitung (+ − × ÷), Quiz HP/Tablet & Download PDF Presisi.</p>
       </div>
       <div class="header-actions">
-        <span class="user-pill" id="activeUserBadge">👤 Siswa</span>
-        <button type="button" class="btn-header hidden" id="btnOpenAdmin">⚙️ Kelola Pembeli</button>
+        <span class="user-pill" id="activeUserBadge">👤 Siswa (1/3)</span>
+        <button type="button" class="btn-header hidden" id="btnOpenSlotInfo">🔑 Info 3 Akun</button>
         <button type="button" class="btn-header" id="btnLogout">Keluar</button>
       </div>
     </div>
 
-    <!-- PANEL ADMIN KELOLA EMAIL -->
-    <div class="panel hidden" id="adminPanel">
-      <div class="section-title">⚙️ Dashboard Admin — Kelola Email Pembeli Terdaftar</div>
-      <div class="btn-row" style="margin-top:0;">
-        <input type="email" id="newBuyerEmailInput" placeholder="Email pembeli baru..." style="flex:1;min-width:200px;padding:10px 12px;border:1.5px solid #93c5fd;border-radius:10px;" />
-        <button type="button" class="btn btn-success" id="btnAddBuyerEmail">+ Tambah</button>
-        <button type="button" class="btn btn-ext" id="btnCloseAdmin">Tutup</button>
+    <!-- PANEL INFO KUOTA 3 AKUN (KHUSUS PEMILIK) -->
+    <div class="panel hidden" id="slotInfoPanel">
+      <div class="section-title">🔑 Status Kuota Maksimal 3 Akun Terdaftar Otomatis</div>
+      <p style="font-size:13px;color:#475569;margin-top:0;">
+        Email pembeli otomatis tersimpan saat aktivasi pertama kali hingga batas maksimal <strong>3 akun</strong>. Setelah mencapai 3 akun, pendaftaran baru otomatis terkunci dan diarahkan membeli lisensi baru.
+      </p>
+      <div class="admin-list" id="registeredSlotsList"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-amber" id="btnResetSlots">🔄 Reset Slot Uji Coba (Owner)</button>
+        <button type="button" class="btn btn-ext" id="btnCloseSlotInfo">Tutup</button>
       </div>
-      <div class="admin-list" id="buyerEmailList"></div>
     </div>
 
     <!-- IDENTITAS ANAK & PENGATURAN SUARA AI ALAMI -->
@@ -889,7 +969,7 @@
         <div class="preview-card-box">
           <div class="preview-header">
             <div>
-              <strong style="font-size:16px;" id="mathPreviewTitle">🧮 Pratinjau Soal Berhitung (+ − × ÷)</strong>
+              <strong style="font-size:16px;" id="mathPreviewTitle">🧮 Pratinjau Lembar Berhitung (+ − × ÷)</strong>
               <div style="font-size:12px;color:#475569;">Siap cetak A4 2 kolom simetris dengan kotak jawaban rapi.</div>
             </div>
           </div>
@@ -984,108 +1064,156 @@
   </div>
 
   <script>
-    // ================= 1. SISTEM LOGIN PEMBELI & ADMIN =================
-    const STORAGE_BUYERS = "belajarforkids_buyers_v1";
-    const STORAGE_SESSION = "belajarforkids_session_v1";
-    const DEFAULT_EMAILS = ["admin@cuanpintar.id", "riadi401@gmail.com", "jayaraya1@gmail.com"];
-    const PASSCODES = ["BELAJAR2026", "ADMIN2026"];
+    // ================= 1. SISTEM AKTIVASI OTOMATIS EMAIL PEMBELI (MAKSIMAL 3 AKUN) =================
+    const STORAGE_SLOTS_KEY = "belajarforkids_auto_slots_v1";
+    const STORAGE_ACTIVE_SESSION = "belajarforkids_active_session_v1";
+    const MAX_ALLOWED_ACCOUNTS = 3;
+    const PURCHASE_ACTIVATION_CODES = ["BELAJARPRO2026", "BELAJAR2026"];
+    const OWNER_EMAILS = ["riadi401@gmail.com", "jayaraya1@gmail.com"];
 
-    function getApprovedEmails() {
+    function getRegisteredAccounts() {
       try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_BUYERS));
-        if (Array.isArray(s) && s.length) return s;
+        const raw = JSON.parse(localStorage.getItem(STORAGE_SLOTS_KEY));
+        if (Array.isArray(raw)) return raw;
       } catch (e) {}
-      localStorage.setItem(STORAGE_BUYERS, JSON.stringify(DEFAULT_EMAILS));
-      return [...DEFAULT_EMAILS];
+      return [];
     }
 
-    function saveApprovedEmails(list) {
-      localStorage.setItem(STORAGE_BUYERS, JSON.stringify(list));
+    function saveRegisteredAccounts(list) {
+      localStorage.setItem(STORAGE_SLOTS_KEY, JSON.stringify(list));
     }
 
-    function renderBuyerList() {
-      const box = document.getElementById("buyerEmailList");
-      box.innerHTML = getApprovedEmails().map((em, i) => `
+    function isValidEmailFormat(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function updateLoginGateSlotUI() {
+      const accounts = getRegisteredAccounts();
+      const badge = document.getElementById("slotStatusBadge");
+      const count = accounts.length;
+      if (count >= MAX_ALLOWED_ACCOUNTS) {
+        badge.textContent = `⛔ Kuota Penuh: ${count} / ${MAX_ALLOWED_ACCOUNTS} Akun Terdaftar (Wajib Beli Lisensi Baru)`;
+        badge.classList.add("full");
+      } else {
+        badge.textContent = `🔒 Kuota Lisensi: ${count} / ${MAX_ALLOWED_ACCOUNTS} Akun Terdaftar (Tersisa ${MAX_ALLOWED_ACCOUNTS - count} Slot)`;
+        badge.classList.remove("full");
+      }
+    }
+
+    function renderOwnerSlotList() {
+      const accounts = getRegisteredAccounts();
+      const box = document.getElementById("registeredSlotsList");
+      if (!box) return;
+      if (accounts.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:#64748b;padding:6px;">Belum ada akun terdaftar.</div>`;
+        return;
+      }
+      box.innerHTML = accounts.map((acc, idx) => `
         <div class="admin-email-item">
-          <span>${i + 1}. <strong>${em}</strong></span>
-          ${DEFAULT_EMAILS.includes(em)
-            ? `<span style="font-size:11px;color:#64748b;">Admin</span>`
-            : `<button type="button" onclick="delBuyer('${em}')" style="border:none;background:#fee2e2;color:#991b1b;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Hapus</button>`
-          }
+          <span><strong>Slot ${idx + 1}:</strong> ${acc.email}</span>
+          <span style="font-size:11px;color:#64748b;">Aktif: ${acc.activatedAt}</span>
         </div>
       `).join("");
     }
 
-    window.delBuyer = function(em) {
-      saveApprovedEmails(getApprovedEmails().filter(x => x !== em));
-      renderBuyerList();
-    };
+    function enterMainApplication(email) {
+      const accounts = getRegisteredAccounts();
+      const slotIndex = accounts.findIndex(a => a.email === email);
+      const isOwner = OWNER_EMAILS.includes(email);
 
-    function openAppSession(user, isAdmin) {
-      localStorage.setItem(STORAGE_SESSION, JSON.stringify({ user, isAdmin }));
+      localStorage.setItem(STORAGE_ACTIVE_SESSION, JSON.stringify({ email }));
       document.getElementById("loginGate").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
-      document.getElementById("activeUserBadge").textContent = `👤 ${user}`;
-      document.getElementById("btnOpenAdmin").classList.toggle("hidden", !isAdmin);
-      if (isAdmin) renderBuyerList();
+
+      const slotLabel = slotIndex >= 0 ? `Akun ${slotIndex + 1}/${MAX_ALLOWED_ACCOUNTS}` : "Owner";
+      document.getElementById("activeUserBadge").textContent = `👤 ${email} (${slotLabel})`;
+      document.getElementById("btnOpenSlotInfo").classList.toggle("hidden", !isOwner);
+      if (isOwner) renderOwnerSlotList();
     }
 
     document.getElementById("btnLoginSubmit").addEventListener("click", () => {
-      const val = document.getElementById("loginEmailInput").value.trim();
-      const err = document.getElementById("loginErrorBox");
-      if (!val) {
-        err.textContent = "Masukkan email pembelian atau kode akses terlebih dahulu.";
-        err.classList.remove("hidden");
+      const emailInput = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+      const codeInput = document.getElementById("loginActivationCode").value.trim().toUpperCase();
+      const errBox = document.getElementById("loginErrorBox");
+
+      if (!emailInput || !isValidEmailFormat(emailInput)) {
+        errBox.textContent = "Masukkan alamat email pembelian yang valid (contoh: nama@gmail.com).";
+        errBox.classList.remove("hidden");
         return;
       }
-      const up = val.toUpperCase();
-      const low = val.toLowerCase();
-      const list = getApprovedEmails().map(x => x.toLowerCase());
-      if (up === "ADMIN2026" || low === "admin@cuanpintar.id" || low === "riadi401@gmail.com") {
-        err.classList.add("hidden");
-        openAppSession(val, true);
+
+      const accounts = getRegisteredAccounts();
+      const existing = accounts.find(a => a.email === emailInput);
+
+      // 1. Jika email pembeli sudah pernah terdaftar di dalam kuota 3 akun -> langsung masuk
+      if (existing) {
+        errBox.classList.add("hidden");
+        enterMainApplication(emailInput);
         return;
       }
-      if (PASSCODES.includes(up) || list.includes(low)) {
-        err.classList.add("hidden");
-        openAppSession(val, false);
+
+      // 2. Cek apakah kuota 3 akun sudah penuh
+      if (accounts.length >= MAX_ALLOWED_ACCOUNTS) {
+        errBox.innerHTML = `⛔ <strong>Akses Ditolak!</strong> Aplikasi ini dibatasi maksimal untuk <strong>3 akun</strong> dan seluruh kuota sudah terpakai (${accounts.map(a => a.email).join(", ")}).<br>Silakan beli lisensi resmi melalui tombol <strong>Lynk.id</strong> atau <strong>Winme</strong> di bawah ini untuk membuka akses baru.`;
+        errBox.classList.remove("hidden");
+        updateLoginGateSlotUI();
         return;
       }
-      err.textContent = "Email belum terdaftar sebagai pembeli aktif.";
-      err.classList.remove("hidden");
+
+      // 3. Pendaftaran otomatis email pembeli baru menggunakan Kode Aktivasi Pembelian
+      if (!PURCHASE_ACTIVATION_CODES.includes(codeInput)) {
+        errBox.innerHTML = `🔑 Email <strong>${emailInput}</strong> belum terdaftar. Masukkan <strong>Kode Aktivasi Pembelian</strong> yang tertera pada panduan pembelian Anda (atau beli aplikasi terlebih dahulu melalui Lynk.id / Winme di bawah).`;
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      // Simpan otomatis ke dalam daftar maksimal 3 akun
+      const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+      accounts.push({ email: emailInput, activatedAt: nowStr });
+      saveRegisteredAccounts(accounts);
+
+      errBox.classList.add("hidden");
+      updateLoginGateSlotUI();
+      enterMainApplication(emailInput);
     });
 
     document.getElementById("loginEmailInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnLoginSubmit").click(); }
     });
+    document.getElementById("loginActivationCode").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnLoginSubmit").click(); }
+    });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_SESSION);
+      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
       location.reload();
     });
 
-    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
-      document.getElementById("adminPanel").classList.toggle("hidden");
-      renderBuyerList();
+    document.getElementById("btnOpenSlotInfo").addEventListener("click", () => {
+      document.getElementById("slotInfoPanel").classList.toggle("hidden");
+      renderOwnerSlotList();
     });
 
-    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
-      document.getElementById("adminPanel").classList.add("hidden");
+    document.getElementById("btnCloseSlotInfo").addEventListener("click", () => {
+      document.getElementById("slotInfoPanel").classList.add("hidden");
     });
 
-    document.getElementById("btnAddBuyerEmail").addEventListener("click", () => {
-      const inp = document.getElementById("newBuyerEmailInput");
-      const em = inp.value.trim().toLowerCase();
-      if (!em || !em.includes("@")) return;
-      const list = getApprovedEmails();
-      if (!list.includes(em)) { list.push(em); saveApprovedEmails(list); }
-      inp.value = "";
-      renderBuyerList();
+    document.getElementById("btnResetSlots").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_SLOTS_KEY);
+      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
+      location.reload();
     });
 
+    // Cek sesi aktif saat halaman dibuka
+    updateLoginGateSlotUI();
     try {
-      const sess = JSON.parse(localStorage.getItem(STORAGE_SESSION));
-      if (sess && sess.user) openAppSession(sess.user, !!sess.isAdmin);
+      const savedSess = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSION));
+      if (savedSess && savedSess.email) {
+        const accounts = getRegisteredAccounts();
+        if (accounts.some(a => a.email === savedSess.email)) {
+          enterMainApplication(savedSess.email);
+        }
+      }
     } catch (e) {}
 
     // ================= 2. SUARA AI BAHASA INDONESIA YANG LEBIH ALAMI =================
@@ -1320,12 +1448,10 @@
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       const meta = getStudentMeta();
 
-      // Bingkai luar halaman A4 (210 x 297 mm, margin 12mm -> x: 12..198, y: 12..285)
       doc.setDrawColor(15, 23, 42);
       doc.setLineWidth(0.7);
       doc.roundedRect(12, 12, 186, 273, 4, 4, "S");
 
-      // Header Judul Kiri (Font proporsional agar tidak menyentuh kolom kanan)
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13.5);
       doc.setTextColor(15, 23, 42);
@@ -1336,19 +1462,16 @@
       doc.setTextColor(51, 65, 85);
       doc.text(subtitle, 18, 28.5);
 
-      // Identitas Siswa Kanan (Rata kanan di x = 192mm, terpisah jauh dari judul kiri)
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9);
       doc.setTextColor(15, 23, 42);
       doc.text(`Nama: ${meta.name}`, 192, 21.5, { align: "right" });
       doc.text(`Jenjang: ${meta.gradeText} | Tgl: ${meta.dateText}`, 192, 28, { align: "right" });
 
-      // Garis Pemisah Header
       doc.setDrawColor(15, 23, 42);
       doc.setLineWidth(0.6);
       doc.line(18, 34, 192, 34);
 
-      // Footer Bawah
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(100, 116, 139);
@@ -1357,7 +1480,6 @@
       return doc;
     }
 
-    // PDF 1: LEMBAR MENULIS RAPI A4
     function downloadWritingPdfVector() {
       const text = getCurrentWritingText();
       const doc = createPrecisionA4Doc(
@@ -1397,7 +1519,6 @@
       doc.save(`lembar-menulis-${text.toLowerCase().replace(/\s+/g, "-")}.pdf`);
     }
 
-    // PDF 2: LEMBAR EJAAN & MEMBACA RAPI A4 (14 KATA = 2 KOLOM x 7 BARIS SIMETRIS)
     function downloadReadingPdfVector() {
       const pageSize = 20;
       const pageIdx = parseInt(document.getElementById("readingPageSelect").value || "0", 10);
@@ -1446,7 +1567,6 @@
       doc.save(`lembar-ejaan-membaca-hal-${pageIdx + 1}.pdf`);
     }
 
-    // PDF 3: LEMBAR BERHITUNG (+ - x :) RAPI A4 (BERSIH TANPA SIMBOL RUSAK)
     function downloadMathPdfVector() {
       const op = document.getElementById("mathOpSelect").value;
       const cleanTitleMap = {
@@ -1511,7 +1631,6 @@
       doc.save("lembar-latihan-berhitung-a4.pdf");
     }
 
-    // PDF 4: SERTIFIKAT QUIZ RAPI A4
     function downloadQuizCertificateVector() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });

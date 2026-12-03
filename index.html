@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Belajar For Kids Pro — 1000+ Kata Ejaan, Menulis, Berhitung & Quiz</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f0f9ff;
@@ -647,6 +647,122 @@
       text-align: center;
     }
 
+    /* ================= SERTIFIKAT PRESTASI ELEGAN & RESMI ================= */
+    .certificate-display-card {
+      background: linear-gradient(135deg, #fffdfa 0%, #fefce8 50%, #fef9c3 100%);
+      border: 6px double #b45309;
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(180, 83, 9, 0.18);
+      position: relative;
+      margin: 10px 0;
+    }
+
+    .cert-badge-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+      border: 3px solid #fef3c7;
+    }
+
+    .cert-org-title {
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #b45309;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .cert-main-title {
+      font-family: "Cinzel", serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: 1px;
+      margin: 0 0 10px;
+    }
+
+    .cert-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cert-student-name {
+      font-family: "Cinzel", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2.5px dashed #d97706;
+      display: inline-block;
+      padding: 2px 32px;
+      margin: 6px 0 14px;
+    }
+
+    .cert-desc {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      max-width: 620px;
+      margin: 0 auto 16px;
+      line-height: 1.5;
+    }
+
+    .cert-score-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: "Cinzel", serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #16a34a;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .cert-footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #cbd5e1;
+      text-align: center;
+    }
+
+    .cert-sign-block {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .cert-sign-line {
+      font-family: "Cinzel", serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 28px;
+      border-top: 1.5px solid #0f172a;
+      padding-top: 4px;
+      min-width: 160px;
+    }
+
     .admin-list {
       margin-top: 10px;
       border: 1px solid #cbd5e1;
@@ -680,6 +796,11 @@
       .quiz-opt-btn {
         font-size: 19px;
         padding: 14px 10px;
+      }
+      .cert-footer-grid {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
       }
     }
   </style>
@@ -1038,24 +1159,44 @@
         </div>
 
         <div id="quizResultBox" class="hidden">
-          <div class="preview-card-box" style="text-align:center;border:4px double #1e3a8a;padding:28px 18px;">
-            <div style="font-size:54px;margin-bottom:6px;">🏆</div>
-            <h2 style="font-family:'Fredoka',sans-serif;font-size:26px;color:#1e3a8a;margin:0 0 6px;">SERTIFIKAT PRESTASI BELAJAR</h2>
-            <p style="margin:0 0 12px;font-size:14px;color:#475569;font-weight:700;">Diberikan dengan bangga kepada:</p>
-            <div style="font-family:'Fredoka',sans-serif;font-size:28px;color:#0f172a;border-bottom:3px dashed #93c5fd;display:inline-block;padding:4px 26px;margin-bottom:12px;" id="certStudentName">
-              Siswa Hebat
+          <!-- SERTIFIKAT PRESTASI ELEGAN & RESMI -->
+          <div class="certificate-display-card">
+            <div class="cert-badge-icon">🏆</div>
+            <div class="cert-org-title">Belajar For Kids Pro — Academy of Excellence</div>
+            <div class="cert-main-title">SERTIFIKAT PENGHARGAAN PRESTASI</div>
+            <div class="cert-subtitle">Sertifikat Resmi Kelulusan & Penyelesaian Quiz Akademik Anak</div>
+
+            <div style="font-size:13px;color:#64748b;font-weight:700;margin-top:4px;">Diberikan dengan penuh rasa bangga dan kehormatan kepada:</div>
+            
+            <div>
+              <div class="cert-student-name" id="certStudentName">Siswa Hebat</div>
             </div>
-            <p style="font-size:14.5px;font-weight:700;color:#334155;margin:0 0 10px;" id="certTopicInfo">
-              Telah menyelesaikan Quiz Membaca, Ejaan & Berhitung
-            </p>
-            <div style="font-family:'Fredoka',sans-serif;font-size:40px;color:#16a34a;margin:8px 0;" id="certFinalScore">
-              NILAI: 100
+
+            <div class="cert-desc" id="certTopicInfo">
+              Telah menunjukkan ketekunan, kecerdasan, dan prestasi gemilang dalam menyelesaikan seluruh rangkaian Quiz Membaca, Ejaan & Berhitung interaktif.
             </div>
-            <div style="font-size:26px;margin-bottom:10px;" id="certStars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+
+            <div class="cert-score-box">
+              <span>⭐ NILAI AKHIR:</span>
+              <span id="certFinalScoreText" style="color:#16a34a;">100</span>
+            </div>
+
+            <div style="font-size:22px;margin-bottom:12px;" id="certStars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+
+            <div class="cert-footer-grid">
+              <div class="cert-sign-block">
+                <span>Diterbitkan secara resmi pada:</span><br>
+                <strong id="certDateText" style="color:#1e3a8a;">06 Jun 2026</strong>
+              </div>
+              <div class="cert-sign-block">
+                <span>Disahkan Oleh:</span>
+                <div class="cert-sign-line">Tim Kurikulum Akademik</div>
+              </div>
+            </div>
           </div>
 
           <div class="btn-row" style="justify-content:center;margin-top:14px;">
-            <button type="button" class="btn btn-pdf" id="btnPdfQuizCert">📄 Download Sertifikat Quiz PDF (Rapi A4)</button>
+            <button type="button" class="btn btn-pdf" id="btnPdfQuizCert">📄 Download Sertifikat Resmi PDF (Landskap A4)</button>
             <button type="button" class="btn btn-primary" id="btnPlayAgainQuiz">🔄 Main Quiz Lagi</button>
           </div>
         </div>
@@ -1145,14 +1286,12 @@
       const accounts = getRegisteredAccounts();
       const existing = accounts.find(a => a.email === emailInput);
 
-      // 1. Jika email pembeli sudah pernah terdaftar di dalam kuota 3 akun -> langsung masuk
       if (existing) {
         errBox.classList.add("hidden");
         enterMainApplication(emailInput);
         return;
       }
 
-      // 2. Cek apakah kuota 3 akun sudah penuh
       if (accounts.length >= MAX_ALLOWED_ACCOUNTS) {
         errBox.innerHTML = `⛔ <strong>Akses Ditolak!</strong> Aplikasi ini dibatasi maksimal untuk <strong>3 akun</strong> dan seluruh kuota sudah terpakai (${accounts.map(a => a.email).join(", ")}).<br>Silakan beli lisensi resmi melalui tombol <strong>Lynk.id</strong> atau <strong>Winme</strong> di bawah ini untuk membuka akses baru.`;
         errBox.classList.remove("hidden");
@@ -1160,14 +1299,12 @@
         return;
       }
 
-      // 3. Pendaftaran otomatis email pembeli baru menggunakan Kode Aktivasi Pembelian
       if (!PURCHASE_ACTIVATION_CODES.includes(codeInput)) {
         errBox.innerHTML = `🔑 Email <strong>${emailInput}</strong> belum terdaftar. Masukkan <strong>Kode Aktivasi Pembelian</strong> yang tertera pada panduan pembelian Anda (atau beli aplikasi terlebih dahulu melalui Lynk.id / Winme di bawah).`;
         errBox.classList.remove("hidden");
         return;
       }
 
-      // Simpan otomatis ke dalam daftar maksimal 3 akun
       const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
       accounts.push({ email: emailInput, activatedAt: nowStr });
       saveRegisteredAccounts(accounts);
@@ -1204,7 +1341,6 @@
       location.reload();
     });
 
-    // Cek sesi aktif saat halaman dibuka
     updateLoginGateSlotUI();
     try {
       const savedSess = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSION));
@@ -1639,45 +1775,72 @@
       const topicRaw = document.getElementById("quizTopicSelect").selectedOptions[0].textContent;
       const topicClean = topicRaw.replace(/[^\w\s&]/g, "").trim();
 
-      doc.setDrawColor(30, 58, 138);
+      // Bingkai Ganda Elegan
+      doc.setDrawColor(180, 83, 9); // Gold/Bronze
       doc.setLineWidth(1.5);
-      doc.roundedRect(12, 12, 273, 186, 6, 6, "S");
+      doc.roundedRect(12, 12, 273, 186, 5, 5, "S");
       doc.setLineWidth(0.5);
-      doc.roundedRect(16, 16, 265, 178, 4, 4, "S");
+      doc.roundedRect(16, 16, 265, 178, 3, 3, "S");
+
+      // Header Organisasi
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(180, 83, 9);
+      doc.text("BELAJAR FOR KIDS PRO — ACADEMY OF EXCELLENCE", 148.5, 28, { align: "center" });
 
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(26);
+      doc.setFontSize(24);
       doc.setTextColor(30, 58, 138);
-      doc.text("SERTIFIKAT PRESTASI BELAJAR", 148.5, 44, { align: "center" });
+      doc.text("SERTIFIKAT PENGHARGAAN PRESTASI", 148.5, 42, { align: "center" });
 
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(13);
+      doc.setFontSize(11.5);
       doc.setTextColor(71, 85, 105);
-      doc.text("Diberikan dengan bangga kepada:", 148.5, 62, { align: "center" });
+      doc.text("Diberikan dengan penuh rasa bangga dan kehormatan kepada:", 148.5, 58, { align: "center" });
 
+      // Nama Siswa
       doc.setFont("helvetica", "bold");
       doc.setFontSize(28);
       doc.setTextColor(15, 23, 42);
-      doc.text(studentName.toUpperCase(), 148.5, 84, { align: "center" });
-      doc.line(75, 89, 222, 89);
+      doc.text(studentName.toUpperCase(), 148.5, 78, { align: "center" });
+      doc.setDrawColor(217, 119, 6);
+      doc.setLineWidth(0.8);
+      doc.line(75, 83, 222, 83);
 
+      // Keterangan Prestasi
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(13);
+      doc.setFontSize(12);
       doc.setTextColor(51, 65, 85);
-      doc.text(`Telah berhasil menyelesaikan ${topicClean}`, 148.5, 106, { align: "center" });
-      doc.text(`Jenjang Belajar: ${meta.gradeText}`, 148.5, 115, { align: "center" });
+      doc.text(`Telah menunjukkan ketekunan dan prestasi gemilang dalam menyelesaikan ${topicClean}`, 148.5, 98, { align: "center" });
+      doc.text(`Jenjang Belajar: ${meta.gradeText}`, 148.5, 107, { align: "center" });
+
+      // Kotak Nilai
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(26);
+      doc.setTextColor(22, 163, 74);
+      doc.text(`NILAI AKHIR: ${quizScore}`, 148.5, 132, { align: "center" });
+
+      // Bintang Prestasi
+      const starsCount = quizScore >= 90 ? "⭐ ⭐ ⭐ ⭐ ⭐" : quizScore >= 70 ? "⭐ ⭐ ⭐ ⭐" : "⭐ ⭐ ⭐";
+      doc.setFontSize(16);
+      doc.text(starsCount, 148.5, 145, { align: "center" });
+
+      // Footer / Tanda Tangan Resmi
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Tanggal Terbit: ${meta.dateText}`, 55, 166, { align: "center" });
+      doc.text("Disahkan Oleh:", 240, 166, { align: "center" });
 
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(34);
-      doc.setTextColor(22, 163, 74);
-      doc.text(`NILAI AKHIR: ${quizScore}`, 148.5, 142, { align: "center" });
-
-      doc.setFont("helvetica", "normal");
       doc.setFontSize(11);
-      doc.setTextColor(100, 116, 139);
-      doc.text(`Diterbitkan pada tanggal ${meta.dateText}  •  Belajar For Kids Pro`, 148.5, 174, { align: "center" });
+      doc.setTextColor(30, 58, 138);
+      doc.text("Tim Kurikulum Akademik", 240, 180, { align: "center" });
+      doc.setDrawColor(15, 23, 42);
+      doc.setLineWidth(0.5);
+      doc.line(200, 174, 280, 174);
 
-      doc.save(`sertifikat-quiz-${studentName.toLowerCase().replace(/\s+/g, "-")}.pdf`);
+      doc.save(`sertifikat-resmi-${studentName.toLowerCase().replace(/\s+/g, "-")}.pdf`);
     }
 
     // ================= 5. MODUL 1: BELAJAR MENULIS =================
@@ -2184,12 +2347,15 @@
 
         const childName = document.getElementById("globalChildName").value.trim() || "Siswa Hebat";
         const topicLabel = document.getElementById("quizTopicSelect").selectedOptions[0].textContent;
-        const starsCount = quizScore >= 90 ? 5 : quizScore >= 70 ? 4 : quizScore >= 50 ? 3 : 2;
+        const starsCount = quizScore >= 90 ? "⭐ ⭐ ⭐ ⭐ ⭐" : quizScore >= 70 ? "⭐ ⭐ ⭐ ⭐" : "⭐ ⭐ ⭐";
+        const todayStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
 
         document.getElementById("certStudentName").textContent = childName;
-        document.getElementById("certTopicInfo").textContent = `Telah menyelesaikan ${topicLabel}`;
-        document.getElementById("certFinalScore").textContent = `NILAI: ${quizScore}`;
-        document.getElementById("certStars").textContent = "⭐ ".repeat(starsCount).trim();
+        document.getElementById("certTopicInfo").textContent = `Telah menunjukkan ketekunan dan prestasi gemilang dalam menyelesaikan ${topicLabel}.`;
+        document.getElementById("certFinalScoreText").textContent = quizScore;
+        document.getElementById("certStars").textContent = starsCount;
+        document.getElementById("certDateText").textContent = todayStr;
+
         speakNaturalIndonesian([`Selamat ${childName}!`, `Nilai quiz kamu adalah ${quizScore}.`]);
       } else {
         renderCurrentQuizQuestion();

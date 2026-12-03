@@ -481,14 +481,12 @@
 
     /* ================= FORMAT LEMBAR PDF RAPI & PRESISI (A4) ================= */
     .pdf-preview-wrap {
-      overflow-x: auto;
       margin-top: 18px;
-      padding-bottom: 8px;
     }
 
     .pdf-a4-page {
-      width: 730px;
-      max-width: 100%;
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
       background: #ffffff;
       border: 3px solid #111827;
@@ -502,7 +500,6 @@
       border-collapse: collapse;
       border-bottom: 3px solid #111827;
       margin-bottom: 14px;
-      padding-bottom: 10px;
     }
 
     .pdf-header-table td {
@@ -512,7 +509,7 @@
 
     .pdf-doc-title {
       font-family: "Fredoka", sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       margin: 0 0 3px;
       color: #111827;
@@ -541,7 +538,7 @@
     .math-table-clean {
       width: 100%;
       border-collapse: separate;
-      border-spacing: 10px 8px;
+      border-spacing: 8px 8px;
     }
 
     .math-cell-box {
@@ -896,8 +893,8 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-amber" id="btnSpellLetters">🔤 Eja Per Huruf (B - O - L - A)</button>
-          <button type="button" class="btn btn-success" id="btnSpeakSyllables">🔊 Eja Suku Kata (BO - LA)</button>
+          <button type="button" class="btn btn-amber" id="btnSpellLetters">🔤 Eja Per Huruf</button>
+          <button type="button" class="btn btn-success" id="btnSpeakSyllables">🔊 Eja Suku Kata</button>
           <button type="button" class="btn btn-primary" id="btnSpeakFullWord">🗣️ Baca Kata & Kalimat</button>
           <button type="button" class="btn btn-ext" id="btnNextReading">➡️ Kata Berikutnya</button>
           <button type="button" class="btn btn-pdf" id="btnPdfReading">📄 Download Lembar Ejaan PDF (Rapi)</button>
@@ -906,7 +903,7 @@
         <!-- PEMILIH CEPAT KATA PADA HALAMAN AKTIF -->
         <div class="word-chips-browser" id="wordChipsBrowser"></div>
 
-        <!-- LEMBAR PDF EJAAN & MEMBACA RAPI A4 (10 KATA TERPILIH PER HALAMAN) -->
+        <!-- LEMBAR PDF EJAAN & MEMBACA RAPI A4 -->
         <div class="pdf-preview-wrap">
           <div class="pdf-a4-page" id="pdfReadingSheet">
             <table class="pdf-header-table">
@@ -1194,7 +1191,6 @@
     function loadNaturalIndonesianVoices() {
       if (!("speechSynthesis" in window)) return;
       const all = window.speechSynthesis.getVoices();
-      // Prioritaskan suara Bahasa Indonesia yang natural (Google Bahasa Indonesia, Microsoft Gadis, Ardi, dll.)
       const idVoices = all.filter(v =>
         v.lang.toLowerCase().includes("id") ||
         v.name.toLowerCase().includes("indonesia") ||
@@ -1214,7 +1210,6 @@
       window.speechSynthesis.onvoiceschanged = loadNaturalIndonesianVoices;
     }
 
-    // Mengucapkan teks secara berurutan dengan jeda alami antar-frasa agar tidak kaku
     function speakNaturalIndonesian(segments) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -1233,12 +1228,12 @@
         chosenVoice = availableVoices[parseInt(voiceChoice, 10)] || availableVoices[0];
       }
 
-      parts.forEach((txt, idx) => {
+      parts.forEach(txt => {
         const utter = new SpeechSynthesisUtterance(String(txt));
         utter.lang = "id-ID";
         if (chosenVoice) utter.voice = chosenVoice;
         utter.rate = rateVal;
-        utter.pitch = 1.06; // Sedikit hangat & ramah anak
+        utter.pitch = 1.06;
         utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       });
@@ -1252,7 +1247,7 @@
       ]);
     });
 
-    // ================= 3. GENERATOR BANK 1.050+ KATA & PEMENGGAL SUKU KATA OTOMATIS =================
+    // ================= 3. GENERATOR BANK 1.000+ KATA & PEMENGGAL SUKU KATA =================
     const GRADE_LABELS = {
       paud_tka: "PAUD / TK A",
       tkb: "TK B / Persiapan SD",
@@ -1262,11 +1257,9 @@
       sd56: "SD Kelas 5 – 6"
     };
 
-    // Pemenggal suku kata Bahasa Indonesia otomatis & akurat
     function splitIndonesianSyllables(word) {
       const clean = word.toUpperCase().trim();
       if (clean.includes("-")) return clean.split("-");
-      // Tokenisasi digraph ng, ny, kh, sy agar tidak terpecah
       const tokenized = clean
         .replace(/NG/g, "1")
         .replace(/NY/g, "2")
@@ -1310,7 +1303,6 @@
       );
     }
 
-    // Bank 1.050+ kosakata Bahasa Indonesia per jenjang
     const RAW_VOCAB_BY_GRADE = {
       paud_tka: [
         "baju","bola","buku","mama","papa","kaki","mata","gigi","pipi","jari","susu","roti","kopi","nasi","gula","keju","sate","soto","tahu","lada",
@@ -1362,8 +1354,8 @@
         "kerja bakti","siskamling","posyandu","puskesmas","koperasi","balai desa","kecamatan","kabupaten","kotamadya","gubernur","bupati","walikota","camat","lurah","kepala desa","rukun warga","rukun tetangga","warga negara","hak asasi","kewajiban"
       ],
       sd56: [
-        "tanggung jawab","gotong royong","musyawarah mufakat","bhinneka tunggal ika","sumpah pemuda","proklamasi kemerdekaan","konstitusi","demokrasi","toleransi","solidaritas","empati","simpati","integritas","akuntabilitas","transparansi","profesionalisme","inovasi","kolaborasi","literasi","numerasi",
         "energi terbarukan","pembangkit listrik","panel surya","kincir angin","geotermal","biomassa","konservasi energi","pemanasan global","perubahan iklim","efek rumah kaca","lapisan ozon","polusi udara","pencemaran air","limbah industri","biodegradable","ramah lingkungan","pembangunan berkelanjutan","keanekaragaman hayati","suaka margasatwa","cagar alam",
+        "tanggung jawab","gotong royong","musyawarah mufakat","bhinneka tunggal ika","sumpah pemuda","proklamasi kemerdekaan","konstitusi","demokrasi","toleransi","solidaritas","empati","simpati","integritas","akuntabilitas","transparansi","profesionalisme","inovasi","kolaborasi","literasi","numerasi",
         "tata surya","revolusi bumi","rotasi bumi","gravitasi","gerhana matahari","gerhana bulan","pasang surut","atmosfer","litosfer","hidrosfer","biosfer","konduksi","konveksi","radiasi","pemuaian","penyusutan","penguapan","pengembunan","pembekuan","peleburan",
         "perdagangan internasional","ekspor impor","koperasi simpan pinjam","kewirausahaan","ekonomi kreatif","sumber daya alam","sumber daya manusia","distribusi","produksi","konsumsi","investasi","tabungan","anggaran","pendapatan","pengeluaran","inflasi","kesejahteraan","kemakmuran","kemandirian ekonomi","daya saing"
       ]
@@ -1384,10 +1376,10 @@
       gajah: "🐘", jerapah: "🦒", zebra: "🦓", unta: "🐪", kanguru: "🦘", koala: "🐨", panda: "🐼", monyet: "🐒",
       pisang: "🍌", mangga: "🥭", jeruk: "🍊", nanas: "🍍", semangka: "🍉", anggur: "🍇", stroberi: "🍓",
       tomat: "🍅", wortel: "🥕", kentang: "🥔", jagung: "🌽", telur: "🥚", donat: "🍩", sekolah: "🏫",
-      matahari: "☀️", perahu: "⛵", ambulans: "🚑", komputer: "💻", kamera: "📷", piala: "🏆", medali: "🥇"
+      matahari: "☀️", perahu: "⛵", ambulans: "🚑", komputer: "💻", kamera: "📷", piala: "🏆", medali: "🥇",
+      energi: "⚡", panel: "☀️", kincir: "🌬️", pohon: "🌳", hutan: "🌲", sampah: "♻️"
     };
 
-    // Bangun daftar lengkap > 1.000 entri dengan suku kata & kalimat kontekstual
     const MASTER_WORD_BANK = [];
     Object.entries(RAW_VOCAB_BY_GRADE).forEach(([gradeKey, words]) => {
       words.forEach(w => {
@@ -1411,7 +1403,7 @@
       });
     });
 
-    // ================= 4. SINKRONISASI IDENTITAS & JENJANG =================
+    // ================= 4. SINKRONISASI IDENTITAS & EXPORT PDF ANTI-KOSONG =================
     function syncGlobalMeta() {
       const name = document.getElementById("globalChildName").value.trim() || "____________________";
       const gradeVal = document.getElementById("globalGradeLevel").value;
@@ -1432,7 +1424,6 @@
       generateMathWorksheet();
     });
 
-    // Navigasi 4 Tab Utama
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1445,21 +1436,55 @@
       });
     });
 
-    // Fungsi Export PDF Rapi Standar A4 (Anti-Terpotong)
+    // FUNGSI EXPORT PDF ANTI-KOSONG (Kloning langsung ke viewport atas sebelum dirender)
     async function exportCleanA4Pdf(elementId, filename) {
       syncGlobalMeta();
-      const el = document.getElementById(elementId);
+      const sourceEl = document.getElementById(elementId);
+      if (!sourceEl) return;
+
+      // Buat kontainer staging bersih tepat di pojok kiri atas layar agar html2canvas menangkap 100% isi
+      const stagingWrapper = document.createElement("div");
+      stagingWrapper.style.position = "fixed";
+      stagingWrapper.style.top = "0";
+      stagingWrapper.style.left = "0";
+      stagingWrapper.style.width = "720px";
+      stagingWrapper.style.background = "#ffffff";
+      stagingWrapper.style.zIndex = "99999";
+      stagingWrapper.style.padding = "0";
+      stagingWrapper.style.margin = "0";
+
+      const cloned = sourceEl.cloneNode(true);
+      cloned.style.maxWidth = "720px";
+      cloned.style.width = "720px";
+      cloned.style.margin = "0";
+      cloned.style.boxShadow = "none";
+
+      stagingWrapper.appendChild(cloned);
+      document.body.appendChild(stagingWrapper);
+
+      // Tunggu sebentar agar layout DOM kloning tergambar sempurna
+      await new Promise(resolve => setTimeout(resolve, 120));
+
       try {
         await html2pdf().set({
           margin: [10, 10, 10, 10],
           filename,
           image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
+          html2canvas: {
+            scale: 2,
+            backgroundColor: "#ffffff",
+            useCORS: true,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 740
+          },
           pagebreak: { mode: ["css", "legacy"], avoid: ".pdf-no-break" },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-        }).from(el).save();
+        }).from(cloned).save();
       } catch (e) {
         window.print();
+      } finally {
+        document.body.removeChild(stagingWrapper);
       }
     }
 
@@ -1501,7 +1526,7 @@
       if (cat === "kustom") {
         return (document.getElementById("writingCustomText").value.trim() || "SEKOLAH").toUpperCase();
       }
-      return document.getElementById("writingItemSelect").value || "BOLA";
+      return document.getElementById("writingItemSelect").value || "APEL";
     }
 
     function redrawWritingCanvas() {
@@ -1534,7 +1559,6 @@
       ctx.strokeText(text, canvas.width / 2, 128);
       ctx.restore();
 
-      // Update Lembar PDF Menulis (5 baris proporsional pas 1 halaman A4)
       const repeatCount = text.length <= 4 ? 3 : 2;
       const repeatedText = Array(repeatCount).fill(text).join("     ");
       document.getElementById("writingPdfRows").innerHTML = [1, 2, 3, 4, 5].map(row => `
@@ -1649,14 +1673,12 @@
 
       const activeItem = slice[activeWordIndexInPage] || slice[0];
 
-      // Update Kartu Utama
       document.getElementById("readEmoji").textContent = activeItem.emoji;
       const sylContainer = document.getElementById("readSyllables");
       sylContainer.innerHTML = activeItem.syllables
         .map(s => `<button type="button" class="syllable-pill" onclick="speakSingleSyllable('${s}')">${s}</button>`)
         .join("");
 
-      // Tampilkan ejaan per huruf
       const letters = activeItem.word.replace(/\s+/g, "").split("");
       document.getElementById("readLetterChips").innerHTML = letters
         .map(ch => `<span class="letter-chip">${ch}</span>`)
@@ -1664,7 +1686,6 @@
 
       document.getElementById("readSentence").textContent = activeItem.sentence;
 
-      // Browser tombol kata cepat
       const browser = document.getElementById("wordChipsBrowser");
       browser.innerHTML = slice.map((it, idx) => `
         <button type="button" class="word-mini-btn ${idx === activeWordIndexInPage ? "active" : ""}" data-idx="${idx}">
@@ -1679,7 +1700,6 @@
         });
       });
 
-      // Update Lembar PDF Ejaan & Membaca (12 kata dalam 2 kolom tabel yang sangat rapi)
       const pdfSlice = slice.slice(0, 12);
       const rowsHtml = [];
       for (let i = 0; i < pdfSlice.length; i += 2) {
@@ -1690,7 +1710,7 @@
             <td style="width:50%;padding:5px;vertical-align:top;">
               <div style="border:2px solid #1e293b;border-radius:10px;padding:10px 12px;">
                 <div style="font-size:11px;font-weight:800;color:#475569;">${left.gradeLabel}</div>
-                <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;color:#0f172a;margin:2px 0;">
+                <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#0f172a;margin:2px 0;">
                   ${left.emoji} ${left.syllableDisplay}
                 </div>
                 <div style="font-size:12px;font-weight:700;color:#334155;">Kata Utuh: <strong>${left.word}</strong></div>
@@ -1700,7 +1720,7 @@
               ${right ? `
                 <div style="border:2px solid #1e293b;border-radius:10px;padding:10px 12px;">
                   <div style="font-size:11px;font-weight:800;color:#475569;">${right.gradeLabel}</div>
-                  <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;color:#0f172a;margin:2px 0;">
+                  <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#0f172a;margin:2px 0;">
                     ${right.emoji} ${right.syllableDisplay}
                   </div>
                   <div style="font-size:12px;font-weight:700;color:#334155;">Kata Utuh: <strong>${right.word}</strong></div>

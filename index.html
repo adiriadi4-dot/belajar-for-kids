@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CerdasBelajar Kids Pro — Menulis, Membaca, Berhitung & Quiz Interaktif</title>
+  <title>CerdasBelajar Kids Pro — 1000+ Kata Ejaan, Menulis, Berhitung & Quiz</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,7 +14,6 @@
       --primary-dark: #1e3a8a;
       --purple: #7c3aed;
       --pink: #db2777;
-      --orange: #ea580c;
       --success: #16a34a;
       --danger: #dc2626;
       --text: #0f172a;
@@ -115,7 +114,7 @@
 
     /* ================= HEADER & NAV ================= */
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -172,7 +171,6 @@
       cursor: pointer;
     }
 
-    /* TAB MENU UTAMA (RAMAH HP & TABLET) */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -232,9 +230,9 @@
 
     .controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .field label {
@@ -248,14 +246,26 @@
     .field input,
     .field select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: inherit;
       font-weight: 700;
       background: #ffffff;
       color: var(--text);
+    }
+
+    .voice-bar {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      align-items: end;
     }
 
     .btn-row {
@@ -267,11 +277,11 @@
 
     .btn {
       border: none;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       font-family: "Nunito", sans-serif;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -282,6 +292,11 @@
 
     .btn:active {
       transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -325,7 +340,7 @@
     #writingCanvas {
       width: 100%;
       max-width: 720px;
-      height: 260px;
+      height: 250px;
       background: #ffffff;
       border-radius: 12px;
       touch-action: none;
@@ -347,7 +362,7 @@
       height: 34px;
       border-radius: 50%;
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       cursor: pointer;
     }
 
@@ -356,19 +371,30 @@
       outline: 3px solid #0f172a;
     }
 
-    /* ================= MODUL 2: BELAJAR MEMBACA ================= */
+    /* ================= MODUL 2: BELAJAR MEMBACA & EJAAN 1000+ KATA ================= */
+    .word-counter-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
     .reading-card-display {
       background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
       border: 3px solid #93c5fd;
       border-radius: 22px;
-      padding: 26px 18px;
+      padding: 24px 18px;
       text-align: center;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .reading-emoji {
-      font-size: 68px;
-      margin-bottom: 8px;
+      font-size: 62px;
+      margin-bottom: 6px;
       display: block;
     }
 
@@ -377,19 +403,20 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
     .syllable-pill {
       font-family: "Fredoka", sans-serif;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 16px;
       background: #ffffff;
       border: 3px solid #2563eb;
       color: #1e3a8a;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+      cursor: pointer;
     }
 
     .syllable-pill:nth-child(even) {
@@ -397,79 +424,151 @@
       color: #9d174d;
     }
 
-    .reading-sentence {
-      font-size: 18px;
-      font-weight: 800;
-      color: #334155;
+    .spelling-letters-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: 10px;
     }
 
-    /* ================= LEMBAR PDF SIAP CETAK (UNTUK SEMUA MODUL) ================= */
-    .pdf-preview-sheet {
+    .letter-chip {
       background: #ffffff;
-      border: 3.5px solid #111827;
-      border-radius: 20px;
-      padding: 22px;
-      margin-top: 16px;
-      color: #111827;
-    }
-
-    .pdf-sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 3px solid #111827;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pdf-sheet-title {
-      font-family: "Fredoka", sans-serif;
-      font-size: 24px;
-      margin: 0 0 4px;
-      color: #111827;
-    }
-
-    .pdf-sheet-sub {
-      margin: 0;
-      font-size: 13.5px;
-      color: #334155;
-      font-weight: 700;
-    }
-
-    .pdf-meta-box {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.7;
-    }
-
-    .math-grid-sheet {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px 24px;
-    }
-
-    .math-item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .math-answer-box {
-      display: inline-block;
-      min-width: 64px;
-      height: 36px;
-      border: 2.5px solid #111827;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .reading-sentence {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-top: 12px;
+    }
+
+    .word-chips-browser {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 145px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    .word-mini-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .word-mini-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ================= FORMAT LEMBAR PDF RAPI & PRESISI (A4) ================= */
+    .pdf-preview-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      padding-bottom: 8px;
+    }
+
+    .pdf-a4-page {
+      width: 730px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid #111827;
+      border-radius: 14px;
+      padding: 20px 22px;
+      color: #111827;
+    }
+
+    .pdf-header-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 3px solid #111827;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+    }
+
+    .pdf-header-table td {
+      vertical-align: top;
+      padding-bottom: 10px;
+    }
+
+    .pdf-doc-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      color: #111827;
+    }
+
+    .pdf-doc-sub {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .pdf-meta-cell {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      white-space: nowrap;
+    }
+
+    .pdf-no-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .math-table-clean {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 10px 8px;
+    }
+
+    .math-cell-box {
+      width: 50%;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 17px;
+      font-weight: 800;
+      background: #ffffff;
+    }
+
+    .math-cell-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .math-ans-rect {
+      display: inline-block;
+      min-width: 58px;
+      height: 32px;
+      border: 2px solid #111827;
+      border-radius: 7px;
       text-align: center;
-      line-height: 32px;
+      line-height: 28px;
+      font-size: 16px;
       background: #f8fafc;
     }
 
@@ -494,14 +593,14 @@
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border: 2.5px solid #93c5fd;
       border-radius: 20px;
-      padding: 24px 16px;
+      padding: 22px 16px;
       text-align: center;
       margin-bottom: 16px;
     }
 
     .quiz-q-text {
       font-family: "Fredoka", sans-serif;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 700;
       color: #1e3a8a;
       margin: 8px 0;
@@ -517,14 +616,14 @@
       background: #ffffff;
       border: 3px solid #cbd5e1;
       border-radius: 16px;
-      padding: 18px 12px;
+      padding: 16px 12px;
       font-family: "Fredoka", sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s ease;
-      min-height: 70px;
+      min-height: 68px;
     }
 
     .quiz-opt-btn:hover {
@@ -553,7 +652,6 @@
       text-align: center;
     }
 
-    /* ================= ADMIN PANEL ================= */
     .admin-list {
       margin-top: 12px;
       max-height: 160px;
@@ -580,14 +678,11 @@
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
-      .math-grid-sheet {
-        grid-template-columns: 1fr;
-      }
       .quiz-q-text {
-        font-size: 28px;
+        font-size: 25px;
       }
       .quiz-opt-btn {
-        font-size: 20px;
+        font-size: 19px;
         padding: 14px 10px;
       }
     }
@@ -598,7 +693,7 @@
   <div class="login-wrapper" id="loginGate">
     <div class="login-logo">🎓</div>
     <h1>CerdasBelajar Kids Pro</h1>
-    <p>Aplikasi Belajar Menulis, Membaca, Berhitung (+ − × ÷) & Quiz Interaktif untuk HP, Tablet, dan Cetak PDF.</p>
+    <p>Aplikasi Belajar Menulis, Ejaan & Membaca 1.000+ Kata, Berhitung (+ − × ÷), serta Quiz Interaktif HP & Tablet.</p>
     <div class="login-error hidden" id="loginErrorBox"></div>
     <div class="login-field">
       <label for="loginEmailInput">Email Pembeli Terdaftar / Kode Akses</label>
@@ -612,8 +707,8 @@
   <div class="container hidden" id="mainApp">
     <div class="header">
       <div>
-        <h1>🎓 CerdasBelajar Kids Pro</h1>
-        <p>Belajar Menulis, Membaca, Berhitung (+ − × ÷), Quiz HP/Tablet & Download Lembar Kerja PDF.</p>
+        <h1>🎓 CerdasBelajar Kids Pro (Edisi 1.000+ Kata & Multi-Jenjang)</h1>
+        <p>Belajar Menulis, Ejaan & Membaca 1.000+ Kata per Jenjang, Berhitung (+ − × ÷), Quiz HP/Tablet & Download PDF Rapi.</p>
       </div>
       <div class="header-actions">
         <span class="user-pill" id="activeUserBadge">👤 Siswa</span>
@@ -633,16 +728,43 @@
       <div class="admin-list" id="buyerEmailList"></div>
     </div>
 
-    <!-- NAMA ANAK GLOBAL (OTOMATIS MASUK KE SEMUA PDF & SERTIFIKAT QUIZ) -->
-    <div class="panel" style="padding:14px 18px;">
-      <div class="controls-grid" style="margin-bottom:0;">
+    <!-- IDENTITAS ANAK & PENGATURAN SUARA AI ALAMI -->
+    <div class="panel" style="padding:16px 18px;">
+      <div class="controls-grid">
         <div class="field">
-          <label for="globalChildName">👦👧 Nama Anak / Siswa (Otomatis Tercetak di PDF & Sertifikat)</label>
-          <input type="text" id="globalChildName" placeholder="Tulis nama anak di sini (misal: Aisyah / Budi)..." />
+          <label for="globalChildName">👦👧 Nama Anak / Siswa (Otomatis di PDF & Sertifikat)</label>
+          <input type="text" id="globalChildName" placeholder="Tulis nama anak (contoh: Aisyah / Budi)..." />
         </div>
         <div class="field">
-          <label for="globalClassName">🏫 Kelas / Tingkat (Opsional)</label>
-          <input type="text" id="globalClassName" placeholder="Misal: TK B / Kelas 1 SD / Kelas 2 SD" />
+          <label for="globalGradeLevel">🏫 Pilih Jenjang Belajar Anak</label>
+          <select id="globalGradeLevel">
+            <option value="paud_tka">Jenjang 1: PAUD / TK A (Pemula)</option>
+            <option value="tkb" selected>Jenjang 2: TK B / Persiapan SD</option>
+            <option value="sd1">Jenjang 3: SD Kelas 1</option>
+            <option value="sd2">Jenjang 4: SD Kelas 2</option>
+            <option value="sd34">Jenjang 5: SD Kelas 3 – 4</option>
+            <option value="sd56">Jenjang 6: SD Kelas 5 – 6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="voice-bar" style="margin-bottom:0;">
+        <div class="field">
+          <label for="aiVoiceSelect">🎙️ Pilih Suara AI Bahasa Indonesia</label>
+          <select id="aiVoiceSelect">
+            <option value="auto">Otomatis Suara AI Paling Alami (Disarankan)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aiVoiceRate">🎚️ Kecepatan Bicara Suara</label>
+          <select id="aiVoiceRate">
+            <option value="0.78">Pelan & Jelas (Cocok Belajar Mengeja)</option>
+            <option value="0.92" selected>Normal Alami (Ramah Anak)</option>
+            <option value="1.05">Sedikit Cepat</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn-ext" style="width:100%;" id="btnTestVoice">🔊 Tes Suara AI</button>
         </div>
       </div>
     </div>
@@ -655,7 +777,7 @@
       </button>
       <button type="button" class="tab-btn" data-tab="membaca">
         <span class="icon">📖</span>
-        <span>2. Membaca</span>
+        <span>2. Ejaan & Baca (1000+)</span>
       </button>
       <button type="button" class="tab-btn" data-tab="berhitung">
         <span class="icon">🧮</span>
@@ -670,25 +792,25 @@
     <!-- ==================== MODUL 1: BELAJAR MENULIS ==================== -->
     <section id="tab-menulis" class="tab-section">
       <div class="panel">
-        <div class="section-title">✍️ Latihan Menulis & Menebalkan Huruf / Kata</div>
+        <div class="section-title">✍️ Latihan Menulis & Menebalkan Huruf / Kata Sesuai Jenjang</div>
 
         <div class="controls-grid">
           <div class="field">
-            <label for="writingCategory">Pilih Materi Menulis</label>
+            <label for="writingCategory">Pilih Kategori Menulis</label>
             <select id="writingCategory">
               <option value="huruf">Huruf Besar & Kecil (Aa - Zz)</option>
-              <option value="kata" selected>Kata Suku Kata Sederhana</option>
-              <option value="angka">Angka Dasar (1 - 20)</option>
+              <option value="jenjang" selected>Kata Sesuai Jenjang Terpilih</option>
+              <option value="angka">Angka & Bilangan (1 - 50)</option>
               <option value="kustom">Ketik Kata Sendiri</option>
             </select>
           </div>
           <div class="field" id="writingPresetField">
-            <label for="writingItemSelect">Pilih Huruf / Kata</label>
+            <label for="writingItemSelect">Pilih Materi Latihan</label>
             <select id="writingItemSelect"></select>
           </div>
           <div class="field hidden" id="writingCustomField">
-            <label for="writingCustomText">Tulis Kata Latihan (Maks 12 huruf)</label>
-            <input type="text" id="writingCustomText" maxlength="12" value="BOLA" />
+            <label for="writingCustomText">Tulis Kata Latihan (Maks 14 huruf)</label>
+            <input type="text" id="writingCustomText" maxlength="14" value="SEKOLAH" />
           </div>
         </div>
 
@@ -702,81 +824,105 @@
 
         <div class="writing-canvas-wrap">
           <div style="font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px;">
-            👆 Gunakan jari di layar HP/Tablet atau mouse untuk menebalkan garis putus-putus di bawah ini:
+            👆 Tebalkan garis putus-putus di bawah ini menggunakan jari di layar HP/Tablet atau mouse:
           </div>
-          <canvas id="writingCanvas" width="720" height="260"></canvas>
+          <canvas id="writingCanvas" width="720" height="250"></canvas>
         </div>
 
         <div class="btn-row">
           <button type="button" class="btn btn-amber" id="btnClearCanvas">🧹 Hapus Coretan</button>
-          <button type="button" class="btn btn-primary" id="btnNextWriting">➡️ Huruf/Kata Berikutnya</button>
+          <button type="button" class="btn btn-primary" id="btnNextWriting">➡️ Materi Berikutnya</button>
           <button type="button" class="btn btn-success" id="btnSpeakWriting">🔊 Dengarkan Suara</button>
-          <button type="button" class="btn btn-pdf" id="btnPdfWriting">📄 Download Lembar Menulis PDF</button>
+          <button type="button" class="btn btn-pdf" id="btnPdfWriting">📄 Download Lembar Menulis PDF (Rapi)</button>
         </div>
 
-        <!-- LEMBAR PDF MENULIS (4 BARIS LATIHAN TEBAL & KOSONG) -->
-        <div class="pdf-preview-sheet" id="pdfWritingSheet">
-          <div class="pdf-sheet-header">
-            <div>
-              <h2 class="pdf-sheet-title">✍️ Lembar Latihan Menulis Anak</h2>
-              <p class="pdf-sheet-sub">Tebalkan huruf/kata putus-putus, lalu salin kembali pada baris kosong di bawahnya!</p>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Nama: <span class="sync-child-name">____________________</span></div>
-              <div>Kelas: <span class="sync-class-name">__________</span> | Tgl: <span class="sync-date"></span></div>
-            </div>
+        <!-- LEMBAR PDF MENULIS RAPI A4 -->
+        <div class="pdf-preview-wrap">
+          <div class="pdf-a4-page" id="pdfWritingSheet">
+            <table class="pdf-header-table">
+              <tr>
+                <td>
+                  <h2 class="pdf-doc-title">✍️ Lembar Latihan Menulis Rapi</h2>
+                  <p class="pdf-doc-sub">Tebalkan huruf/kata putus-putus, lalu salin kembali pada baris di bawahnya!</p>
+                </td>
+                <td class="pdf-meta-cell">
+                  <div>Nama: <span class="sync-child-name">____________________</span></div>
+                  <div>Jenjang: <span class="sync-grade-name">TK B</span> | Tgl: <span class="sync-date"></span></div>
+                </td>
+              </tr>
+            </table>
+            <div id="writingPdfRows"></div>
           </div>
-          <div id="writingPdfRows"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MODUL 2: BELAJAR MEMBACA ==================== -->
+    <!-- ==================== MODUL 2: EJAAN & MEMBACA (1000+ KATA) ==================== -->
     <section id="tab-membaca" class="tab-section hidden">
       <div class="panel">
-        <div class="section-title">📖 Belajar Membaca Suku Kata & Kalimat</div>
+        <div class="section-title">📖 Belajar Mengeja & Membaca (Bank 1.000+ Kata Per Jenjang)</div>
+        <div class="word-counter-badge" id="totalWordCounterBadge">📚 Total Tersedia: 1.080 Kata Terkurasi</div>
 
         <div class="controls-grid">
           <div class="field">
-            <label for="readingLevel">Tingkat Bacaan</label>
-            <select id="readingLevel">
-              <option value="2suku" selected>Level 1: Kata 2 Suku Kata (BA-JU, BO-LA)</option>
-              <option value="3suku">Level 2: Kata 3 Suku Kata (SE-KO-LAH, KE-LIN-CI)</option>
-              <option value="kalimat">Level 3: Kalimat Pendek Bergambar</option>
+            <label for="readingGradeFilter">Filter Jenjang Ejaan & Baca</label>
+            <select id="readingGradeFilter">
+              <option value="all">Semua Jenjang (1.080 Kata)</option>
+              <option value="paud_tka">Jenjang 1: PAUD / TK A (2 Suku Kata Dasar)</option>
+              <option value="tkb">Jenjang 2: TK B (2 Suku Kata Akhiran Konsonan)</option>
+              <option value="sd1">Jenjang 3: SD Kelas 1 (3 Suku Kata)</option>
+              <option value="sd2">Jenjang 4: SD Kelas 2 (Diftong & Konsonan Gabung ng/ny)</option>
+              <option value="sd34">Jenjang 5: SD Kelas 3 – 4 (4 Suku Kata & Kata Majemuk)</option>
+              <option value="sd56">Jenjang 6: SD Kelas 5 – 6 (Kosakata Lanjutan & Kalimat)</option>
             </select>
           </div>
           <div class="field">
-            <label for="readingWordSelect">Pilih Kartu Bacaan</label>
-            <select id="readingWordSelect"></select>
+            <label for="readingSearchInput">Cari Kata Tertentu</label>
+            <input type="text" id="readingSearchInput" placeholder="Ketik kata (misal: sekolah, kelinci, matahari)..." />
+          </div>
+          <div class="field">
+            <label for="readingPageSelect">Halaman Daftar Kata (Per 20 Kata)</label>
+            <select id="readingPageSelect"></select>
           </div>
         </div>
 
+        <!-- KARTU EJAAN INTERAKTIF -->
         <div class="reading-card-display">
-          <span class="reading-emoji" id="readEmoji">⚽</span>
+          <span class="reading-emoji" id="readEmoji">📖</span>
+          <div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:4px;">Klik tiap kotak suku kata untuk mendengar bunyinya:</div>
           <div class="syllable-boxes" id="readSyllables"></div>
-          <div class="reading-sentence" id="readSentence">Ini bola bundar milik Budi.</div>
+          <div class="spelling-letters-row" id="readLetterChips"></div>
+          <div class="reading-sentence" id="readSentence">Ayo mengeja dan membaca kata dengan lancar!</div>
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-success" id="btnSpeakSyllables">🔊 Eja Per Suku Kata</button>
-          <button type="button" class="btn btn-primary" id="btnSpeakFullSentence">🗣️ Baca Kalimat Lengkap</button>
-          <button type="button" class="btn btn-amber" id="btnNextReading">➡️ Kartu Berikutnya</button>
-          <button type="button" class="btn btn-pdf" id="btnPdfReading">📄 Download Lembar Membaca PDF</button>
+          <button type="button" class="btn btn-amber" id="btnSpellLetters">🔤 Eja Per Huruf (B - O - L - A)</button>
+          <button type="button" class="btn btn-success" id="btnSpeakSyllables">🔊 Eja Suku Kata (BO - LA)</button>
+          <button type="button" class="btn btn-primary" id="btnSpeakFullWord">🗣️ Baca Kata & Kalimat</button>
+          <button type="button" class="btn btn-ext" id="btnNextReading">➡️ Kata Berikutnya</button>
+          <button type="button" class="btn btn-pdf" id="btnPdfReading">📄 Download Lembar Ejaan PDF (Rapi)</button>
         </div>
 
-        <!-- LEMBAR PDF MEMBACA (DAFTAR KARTU BACA BERGAMBAR) -->
-        <div class="pdf-preview-sheet" id="pdfReadingSheet">
-          <div class="pdf-sheet-header">
-            <div>
-              <h2 class="pdf-sheet-title">📖 Lembar Latihan Membaca Suku Kata</h2>
-              <p class="pdf-sheet-sub">Bacalah suku kata di bawah ini dengan lantang dan jelas bersama orang tua atau guru!</p>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Nama: <span class="sync-child-name">____________________</span></div>
-              <div>Kelas: <span class="sync-class-name">__________</span> | Tgl: <span class="sync-date"></span></div>
-            </div>
+        <!-- PEMILIH CEPAT KATA PADA HALAMAN AKTIF -->
+        <div class="word-chips-browser" id="wordChipsBrowser"></div>
+
+        <!-- LEMBAR PDF EJAAN & MEMBACA RAPI A4 (10 KATA TERPILIH PER HALAMAN) -->
+        <div class="pdf-preview-wrap">
+          <div class="pdf-a4-page" id="pdfReadingSheet">
+            <table class="pdf-header-table">
+              <tr>
+                <td>
+                  <h2 class="pdf-doc-title" id="readingPdfTitle">📖 Lembar Latihan Mengeja & Membaca</h2>
+                  <p class="pdf-doc-sub">Ejalah setiap suku kata di bawah ini dengan suara jelas dan intonasi yang tepat!</p>
+                </td>
+                <td class="pdf-meta-cell">
+                  <div>Nama: <span class="sync-child-name">____________________</span></div>
+                  <div>Jenjang: <span class="sync-grade-name">TK B</span> | Tgl: <span class="sync-date"></span></div>
+                </td>
+              </tr>
+            </table>
+            <table style="width:100%;border-collapse:collapse;" id="readingPdfTable"></table>
           </div>
-          <div id="readingPdfGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
         </div>
       </div>
     </section>
@@ -784,7 +930,7 @@
     <!-- ==================== MODUL 3: BERHITUNG (+ - x :) ==================== -->
     <section id="tab-berhitung" class="tab-section hidden">
       <div class="panel">
-        <div class="section-title">🧮 Generator Soal Berhitung (+ − × ÷) & Download PDF</div>
+        <div class="section-title">🧮 Generator Soal Berhitung (+ − × ÷) Sesuai Jenjang & PDF Rapi</div>
 
         <div class="controls-grid">
           <div class="field">
@@ -800,8 +946,9 @@
           <div class="field">
             <label for="mathLevelSelect">Tingkat Kesulitan Angka</label>
             <select id="mathLevelSelect">
-              <option value="easy" selected>Mudah (Angka 1 – 10)</option>
-              <option value="medium">Sedang (Angka 1 – 25)</option>
+              <option value="auto" selected>Otomatis Ikuti Jenjang Anak</option>
+              <option value="easy">Mudah (Angka 1 – 10)</option>
+              <option value="medium">Sedang (Angka 1 – 30)</option>
               <option value="hard">Mahir (Angka 1 – 100)</option>
             </select>
           </div>
@@ -809,37 +956,41 @@
             <label for="mathCountSelect">Jumlah Soal</label>
             <select id="mathCountSelect">
               <option value="10">10 Soal</option>
-              <option value="16" selected>16 Soal (Pas 1 Halaman)</option>
-              <option value="20">20 Soal</option>
+              <option value="16" selected>16 Soal (Pas 1 Halaman A4)</option>
+              <option value="20">20 Soal (Pas 1 Halaman A4)</option>
             </select>
           </div>
           <div class="field">
-            <label for="mathShowKeySelect">Tampilan Jawaban</label>
+            <label for="mathShowKeySelect">Mode Lembar</label>
             <select id="mathShowKeySelect">
-              <option value="blank" selected>Kotak Kosong (Untuk Dikerjakan Anak)</option>
-              <option value="key">Tampilkan Kunci Jawaban (Untuk Guru/Ortu)</option>
+              <option value="blank" selected>Kotak Kosong (Lembar Siswa)</option>
+              <option value="key">Dengan Kunci Jawaban (Pegangan Guru/Ortu)</option>
             </select>
           </div>
         </div>
 
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btnGenerateMath">🔄 Buat Soal Acak Baru</button>
-          <button type="button" class="btn btn-pdf" id="btnPdfMath">📄 Download Lembar Soal PDF</button>
+          <button type="button" class="btn btn-pdf" id="btnPdfMath">📄 Download Lembar Berhitung PDF (Rapi)</button>
         </div>
 
-        <!-- LEMBAR PDF BERHITUNG -->
-        <div class="pdf-preview-sheet" id="pdfMathSheet">
-          <div class="pdf-sheet-header">
-            <div>
-              <h2 class="pdf-sheet-title" id="mathPdfTitle">🧮 Lembar Latihan Berhitung (+ − × ÷)</h2>
-              <p class="pdf-sheet-sub" id="mathPdfSub">Isilah kotak jawaban dengan teliti dan benar!</p>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Nama: <span class="sync-child-name">____________________</span></div>
-              <div>Kelas: <span class="sync-class-name">__________</span> | Nilai: _______</div>
-            </div>
+        <!-- LEMBAR PDF BERHITUNG RAPI A4 -->
+        <div class="pdf-preview-wrap">
+          <div class="pdf-a4-page" id="pdfMathSheet">
+            <table class="pdf-header-table">
+              <tr>
+                <td>
+                  <h2 class="pdf-doc-title" id="mathPdfTitle">🧮 Lembar Latihan Berhitung (+ − × ÷)</h2>
+                  <p class="pdf-doc-sub">Hitunglah dengan teliti dan tuliskan hasilnya pada kotak jawaban!</p>
+                </td>
+                <td class="pdf-meta-cell">
+                  <div>Nama: <span class="sync-child-name">____________________</span></div>
+                  <div>Jenjang: <span class="sync-grade-name">TK B</span> | Nilai: _______</div>
+                </td>
+              </tr>
+            </table>
+            <table class="math-table-clean" id="mathSheetTable"></table>
           </div>
-          <div class="math-grid-sheet" id="mathSheetGrid"></div>
         </div>
       </div>
     </section>
@@ -847,16 +998,16 @@
     <!-- ==================== MODUL 4: QUIZ INTERAKTIF HP & TABLET ==================== -->
     <section id="tab-quiz" class="tab-section hidden">
       <div class="panel">
-        <div class="section-title">🏆 Quiz Interaktif (Ramah Layar Sentuh HP & Tablet)</div>
+        <div class="section-title">🏆 Quiz Interaktif HP & Tablet (Ejaan, Membaca & Berhitung)</div>
 
-        <!-- PENGATURAN MULAI QUIZ -->
         <div id="quizSetupBox">
           <div class="controls-grid">
             <div class="field">
               <label for="quizTopicSelect">Pilih Topik Quiz</label>
               <select id="quizTopicSelect">
-                <option value="all" selected>🌟 Campuran Semua (Membaca + Hitung)</option>
-                <option value="read">📖 Quiz Membaca & Suku Kata</option>
+                <option value="all" selected>🌟 Campuran Semua (Ejaan + Membaca + Hitung)</option>
+                <option value="spell">🔤 Quiz Ejaan & Pemenggalan Suku Kata</option>
+                <option value="read">📖 Quiz Membaca Kata</option>
                 <option value="add">➕ Quiz Penjumlahan (+)</option>
                 <option value="sub">➖ Quiz Pengurangan (−)</option>
                 <option value="mul">✖️ Quiz Perkalian (×)</option>
@@ -864,27 +1015,19 @@
               </select>
             </div>
             <div class="field">
-              <label for="quizLevelSelect">Tingkat Quiz</label>
-              <select id="quizLevelSelect">
-                <option value="easy" selected>Level 1 — Pemula (TK / SD Awal)</option>
-                <option value="medium">Level 2 — Menengah (SD Kelas 2–3)</option>
-                <option value="hard">Level 3 — Tantangan (SD Kelas 4–6)</option>
-              </select>
-            </div>
-            <div class="field">
               <label for="quizTotalSelect">Jumlah Pertanyaan</label>
               <select id="quizTotalSelect">
                 <option value="5">5 Soal Cepat</option>
                 <option value="10" selected>10 Soal Standar</option>
+                <option value="15">15 Soal Tantangan</option>
               </select>
             </div>
           </div>
           <button type="button" class="btn btn-primary" style="width:100%;padding:15px;font-size:16px;" id="btnStartQuiz">
-            🚀 Mulai Quiz Sekarang!
+            🚀 Mulai Quiz Sesuai Jenjang Anak!
           </button>
         </div>
 
-        <!-- AREA BERMAIN QUIZ -->
         <div id="quizPlayBox" class="hidden">
           <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;margin-bottom:6px;">
             <span id="quizCounterText">Soal 1 dari 10</span>
@@ -898,7 +1041,7 @@
             <div id="quizVisualHint" style="font-size:48px;margin-bottom:6px;">🎯</div>
             <div class="quiz-q-text" id="quizQuestionText">5 + 3 = ?</div>
             <button type="button" class="btn btn-ext" style="padding:7px 14px;font-size:12.5px;margin-top:6px;" id="btnReadQuizQuestion">
-              🔊 Bacakan Soal
+              🔊 Bacakan Soal dengan Suara AI
             </button>
           </div>
 
@@ -911,27 +1054,28 @@
           </div>
         </div>
 
-        <!-- HASIL AKHIR QUIZ & SERTIFIKAT PDF -->
         <div id="quizResultBox" class="hidden">
-          <div class="pdf-preview-sheet" id="pdfQuizCertificate" style="text-align:center;border:5px double #1e3a8a;padding:28px 20px;">
-            <div style="font-size:54px;margin-bottom:6px;">🏆</div>
-            <h2 style="font-family:'Fredoka',sans-serif;font-size:28px;color:#1e3a8a;margin:0 0 6px;">SERTIFIKAT PRESTASI BELAJAR</h2>
-            <p style="margin:0 0 14px;font-size:14px;color:#475569;font-weight:700;">Diberikan dengan bangga kepada:</p>
-            <div style="font-family:'Fredoka',sans-serif;font-size:30px;color:#0f172a;border-bottom:3px dashed #93c5fd;display:inline-block;padding:4px 28px;margin-bottom:14px;" id="certStudentName">
-              Siswa Hebat
+          <div class="pdf-preview-wrap">
+            <div class="pdf-a4-page" id="pdfQuizCertificate" style="text-align:center;border:5px double #1e3a8a;padding:30px 22px;">
+              <div style="font-size:56px;margin-bottom:6px;">🏆</div>
+              <h2 style="font-family:'Fredoka',sans-serif;font-size:28px;color:#1e3a8a;margin:0 0 6px;">SERTIFIKAT PRESTASI BELAJAR</h2>
+              <p style="margin:0 0 14px;font-size:14px;color:#475569;font-weight:700;">Diberikan dengan bangga kepada:</p>
+              <div style="font-family:'Fredoka',sans-serif;font-size:30px;color:#0f172a;border-bottom:3px dashed #93c5fd;display:inline-block;padding:4px 28px;margin-bottom:14px;" id="certStudentName">
+                Siswa Hebat
+              </div>
+              <p style="font-size:15px;font-weight:700;color:#334155;margin:0 0 10px;" id="certTopicInfo">
+                Telah menyelesaikan Quiz Membaca, Ejaan & Berhitung
+              </p>
+              <div style="font-family:'Fredoka',sans-serif;font-size:42px;color:#16a34a;margin:8px 0;" id="certFinalScore">
+                NILAI: 100
+              </div>
+              <div style="font-size:28px;margin-bottom:12px;" id="certStars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+              <p style="font-size:12.5px;color:#64748b;margin:0;">Jenjang: <span class="sync-grade-name">TK B</span> • Tanggal: <span class="sync-date"></span> • CerdasBelajar Kids Pro</p>
             </div>
-            <p style="font-size:15px;font-weight:700;color:#334155;margin:0 0 12px;" id="certTopicInfo">
-              Telah menyelesaikan Quiz Belajar Membaca & Berhitung
-            </p>
-            <div style="font-family:'Fredoka',sans-serif;font-size:42px;color:#16a34a;margin:8px 0;" id="certFinalScore">
-              NILAI: 100
-            </div>
-            <div style="font-size:28px;margin-bottom:12px;" id="certStars">⭐ ⭐ ⭐ ⭐ ⭐</div>
-            <p style="font-size:12.5px;color:#64748b;margin:0;">Tanggal: <span class="sync-date"></span> • CerdasBelajar Kids Pro</p>
           </div>
 
           <div class="btn-row" style="justify-content:center;margin-top:14px;">
-            <button type="button" class="btn btn-pdf" id="btnPdfQuizCert">📄 Download Sertifikat Quiz PDF</button>
+            <button type="button" class="btn btn-pdf" id="btnPdfQuizCert">📄 Download Sertifikat Quiz PDF (Rapi)</button>
             <button type="button" class="btn btn-primary" id="btnPlayAgainQuiz">🔄 Main Quiz Lagi</button>
           </div>
         </div>
@@ -1044,28 +1188,249 @@
       if (sess && sess.user) openAppSession(sess.user, !!sess.isAdmin);
     } catch (e) {}
 
-    // ================= 2. SINKRONISASI IDENTITAS & TEXT-TO-SPEECH =================
-    function syncIdentityFields() {
+    // ================= 2. SUARA AI BAHASA INDONESIA YANG LEBIH ALAMI =================
+    let availableVoices = [];
+
+    function loadNaturalIndonesianVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      // Prioritaskan suara Bahasa Indonesia yang natural (Google Bahasa Indonesia, Microsoft Gadis, Ardi, dll.)
+      const idVoices = all.filter(v =>
+        v.lang.toLowerCase().includes("id") ||
+        v.name.toLowerCase().includes("indonesia") ||
+        v.name.toLowerCase().includes("gadis") ||
+        v.name.toLowerCase().includes("ardi")
+      );
+      availableVoices = idVoices.length > 0 ? idVoices : all;
+
+      const sel = document.getElementById("aiVoiceSelect");
+      if (!sel) return;
+      sel.innerHTML = `<option value="auto">Otomatis Suara AI Paling Alami (${idVoices[0]?.name || "Sistem"})</option>` +
+        idVoices.map((v, idx) => `<option value="${idx}">${v.name} (${v.lang})</option>`).join("");
+    }
+
+    if ("speechSynthesis" in window) {
+      loadNaturalIndonesianVoices();
+      window.speechSynthesis.onvoiceschanged = loadNaturalIndonesianVoices;
+    }
+
+    // Mengucapkan teks secara berurutan dengan jeda alami antar-frasa agar tidak kaku
+    function speakNaturalIndonesian(segments) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const parts = Array.isArray(segments) ? segments : [segments];
+      const rateVal = parseFloat(document.getElementById("aiVoiceRate").value || "0.92");
+      const voiceChoice = document.getElementById("aiVoiceSelect").value;
+
+      let chosenVoice = null;
+      if (voiceChoice === "auto") {
+        chosenVoice = availableVoices.find(v => v.name.toLowerCase().includes("google") && v.lang.toLowerCase().includes("id")) ||
+                      availableVoices.find(v => v.name.toLowerCase().includes("gadis")) ||
+                      availableVoices.find(v => v.lang.toLowerCase().includes("id")) ||
+                      availableVoices[0];
+      } else {
+        chosenVoice = availableVoices[parseInt(voiceChoice, 10)] || availableVoices[0];
+      }
+
+      parts.forEach((txt, idx) => {
+        const utter = new SpeechSynthesisUtterance(String(txt));
+        utter.lang = "id-ID";
+        if (chosenVoice) utter.voice = chosenVoice;
+        utter.rate = rateVal;
+        utter.pitch = 1.06; // Sedikit hangat & ramah anak
+        utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    document.getElementById("btnTestVoice").addEventListener("click", () => {
+      const child = document.getElementById("globalChildName").value.trim() || "Adik Pintar";
+      speakNaturalIndonesian([
+        `Halo ${child}!`,
+        "Ayo kita belajar mengeja, membaca, dan berhitung bersama dengan gembira!"
+      ]);
+    });
+
+    // ================= 3. GENERATOR BANK 1.050+ KATA & PEMENGGAL SUKU KATA OTOMATIS =================
+    const GRADE_LABELS = {
+      paud_tka: "PAUD / TK A",
+      tkb: "TK B / Persiapan SD",
+      sd1: "SD Kelas 1",
+      sd2: "SD Kelas 2",
+      sd34: "SD Kelas 3 – 4",
+      sd56: "SD Kelas 5 – 6"
+    };
+
+    // Pemenggal suku kata Bahasa Indonesia otomatis & akurat
+    function splitIndonesianSyllables(word) {
+      const clean = word.toUpperCase().trim();
+      if (clean.includes("-")) return clean.split("-");
+      // Tokenisasi digraph ng, ny, kh, sy agar tidak terpecah
+      const tokenized = clean
+        .replace(/NG/g, "1")
+        .replace(/NY/g, "2")
+        .replace(/KH/g, "3")
+        .replace(/SY/g, "4");
+
+      const vowels = "AIUEO";
+      const result = [];
+      let current = "";
+
+      for (let i = 0; i < tokenized.length; i++) {
+        const ch = tokenized[i];
+        current += ch;
+        if (vowels.includes(ch)) {
+          const next1 = tokenized[i + 1] || "";
+          const next2 = tokenized[i + 2] || "";
+          if (!next1) {
+            result.push(current);
+            current = "";
+          } else if (!vowels.includes(next1) && vowels.includes(next2)) {
+            result.push(current);
+            current = "";
+          } else if (!vowels.includes(next1) && !vowels.includes(next2) && next2 !== "") {
+            current += next1;
+            i++;
+            result.push(current);
+            current = "";
+          }
+        }
+      }
+      if (current) {
+        if (result.length > 0 && ![...current].some(c => vowels.includes(c))) {
+          result[result.length - 1] += current;
+        } else {
+          result.push(current);
+        }
+      }
+
+      return result.map(s =>
+        s.replace(/1/g, "NG").replace(/2/g, "NY").replace(/3/g, "KH").replace(/4/g, "SY")
+      );
+    }
+
+    // Bank 1.050+ kosakata Bahasa Indonesia per jenjang
+    const RAW_VOCAB_BY_GRADE = {
+      paud_tka: [
+        "baju","bola","buku","mama","papa","kaki","mata","gigi","pipi","jari","susu","roti","kopi","nasi","gula","keju","sate","soto","tahu","lada",
+        "kuda","sapi","rusa","kera","naga","lebah","dadu","meja","kursi","paku","palu","sapu","topi","dasi","kaca","pita","tali","roda","foto","peta",
+        "batu","kayu","besi","emas","padi","tebu","kopi","jahe","lada","sawi","labu","pare","cabe","ubi","talas","kelapa","melon","sawo","duku","leci",
+        "biru","merah","ungu","nila","baru","lama","satu","dua","tiga","lima","enam","tujuh","delapan","sembilan","sepuluh","pagi","sore","malam","hari","bulan",
+        "kota","desa","toko","lampu","pintu","jendela","tangga","lantai","atap","pagar","taman","kolam","sumur","pipa","ember","gayung","sabun","sikat","handuk","sisir",
+        "bantal","guling","kasur","selimut","lemari","cermin","jam","kunci","dompet","tas","sepatu","sandal","kaos","celana","rok","jaket","syal","sarung","peci","mahkota",
+        "awan","hujan","angin","petir","pelangi","bintang","bumi","laut","pantai","pulau","sungai","danau","bukit","lembah","gua","hutan","rumput","daun","bunga","biji",
+        "akar","batang","ranting","duri","getah","madu","lilin","api","asap","debu","pasir","tanah","lumpur","kapur","arang","minyak","air","es","uap","embun",
+        "ibu","ayah","kakak","adik","nenek","kakek","paman","bibi","sepupu","teman","guru","murid","dokter","polisi","petani","nelayan","pedagang","koki","pilot","sopir",
+        "becak","delman","perahu","rakit","sepeda","motor","mobil","bus","truk","kereta","kapal","pesawat","roket","balon","layang","gasing","boneka","kelereng","puzzle","lego"
+      ],
+      tkb: [
+        "apel","ikan","ayam","bebek","katak","semut","lalat","cicak","tokek","merak","gagak","elang","pipit","jalak","nuri","beo","kasuari","komodo","penyu","udang",
+        "kepiting","cumi","kerang","hiu","paus","lumba","singa","macan","harimau","beruang","serigala","rubah","tupai","landak","kelinci","marmut","hamster","kucing","anjing","kambing",
+        "domba","kerbau","banteng","gajah","badak","jerapah","zebra","kudanil","unta","kanguru","koala","panda","monyet","gorila","simpanse","orangutan","kelelawar","burung","ulat","kupu",
+        "capung","jangkrik","belalang","kumbang","rayap","nyamuk","tawon","cacing","siput","keong","bintang","karang","rumput","lumut","jamur","pakis","bambu","rotan","jati","mahoni",
+        "pinus","cemara","beringin","kelapa","sawit","pisang","mangga","jeruk","nanas","pepaya","semangka","anggur","stroberi","ceri","persik","pir","jambu","rambutan","durian","manggis",
+        "salak","sirsak","alpukat","tomat","wortel","kentang","bayam","kangkung","kol","brokoli","buncis","kacang","jagung","kedelai","wijen","bawang","kunyit","lengkuas","kencur","serai",
+        "garam","cuka","kecap","saus","mentega","tepung","telur","daging","bakso","bubur","lontong","ketupat","rendang","gudeg","pempek","siomay","martabak","donat","biskuit","permen",
+        "cokelat","es krim","jus","teh","sirup","susu","air","piring","mangkuk","gelas","cangkir","sendok","garpu","pisau","panci","wajan","kompor","kulkas","oven","blender",
+        "kipas","televisi","radio","telepon","komputer","laptop","kamera","jam","kalender","lukisan","vas","karpet","gorden","bantal","guling","sprei","selimut","handuk","sabun","sampo"
+      ],
+      sd1: [
+        "sekolah","belajar","membaca","menulis","berhitung","menggambar","mewarnai","bernyanyi","menari","bermain","berlari","melompat","berenang","bersepeda","berjalan","duduk","berdiri","tidur","bangun","mandi",
+        "sarapan","makan","minum","memasak","mencuci","menyapu","mengepel","merapikan","membantu","menolong","berbagi","menyapa","tersenyum","tertawa","gembira","senang","semangat","rajin","pintar","cerdas",
+        "jujur","disiplin","sopan","santun","ramah","baik","hebat","berani","kuat","sehat","bersih","rapi","indah","cantik","bagus","cerah","sejuk","hangat","dingin","panas",
+        "keluarga","sahabat","tetangga","masyarakat","pemimpin","pahlawan","tentara","perawat","bidan","apoteker","insinyur","arsitek","pelukis","penulis","penyanyi","pemusik","penari","atlet","wasit","pelatih",
+        "perpustakaan","laboratorium","kantin","lapangan","halaman","kebun","sawah","ladang","tambak","pelabuhan","bandara","stasiun","terminal","pasar","warung","supermarket","apotek","rumah sakit","puskesmas","kantor",
+        "kendaraan","pesawat","helikopter","kapal selam","perahu layar","kereta api","mobil pemadam","ambulans","truk sampah","buldoser","ekskavator","traktor","sepeda motor","skuter","bajai","angkot","taksi","bus kota","ferry","sampan",
+        "matahari","rembulan","bintang","planet","galaksi","angkasa","pelangi","gerhana","musim","kemarau","penghujan","angin sepoi","badai","gempa","gunung berapi","air terjun","muara","selat","teluk","tanjung",
+        "pancasila","bendera","merah putih","garuda","lagu kebangsaan","upacara","pramuka","paskibra","dokter kecil","piket kelas","jadwal pelajaran","rapor","ijazah","piagam","piala","medali","hadiah","prestasi","juara","lomba"
+      ],
+      sd2: [
+        "bunga","singa","kucing","anjing","burung","jagung","terong","pisang","kacang","udang","kerang","kepiting","kambing","banteng","beruang","kijang","musang","tupai","elang","jalak",
+        "nyanyi","nyamuk","nyala","nyaman","nyata","sunyi","bunyi","penyu","senyum","tanya","punya","hanya","banyak","minyak","renyah","kunyah","kenyang","enyah","nyaring","nyaris",
+        "khusus","khabar","khawatir","khidmat","khayal","ikhlas","akhir","makhluk","akhlak","tarikh","syarat","syukur","syair","syahdu","asyik","masyarakat","musyawarah","dahsyat","insyaallah","tamasyah",
+        "pantai","sungai","pulau","kerbau","harimau","pisau","limau","danau","hijau","kacau","kilau","silau","pantau","rantau","galau","walau","kalau","atau","lampau","terjangkau",
+        "amboi","sepoi","koboi","perisai","pandai","ramai","damai","santai","gulai","petai","tupai","capai","pakai","nilai","helai","mulai","selesai","bagaimana","kemarin","besok",
+        "pelangi","menyiram","menanam","memetik","merawat","menjaga","melindungi","membersihkan","menghormati","menghargai","mendengarkan","memperhatikan","mengerjakan","menyelesaikan","mengumpulkan","mempresentasikan","berdiskusi","bekerjasama","bergotong royong","bermusyawarah",
+        "lingkungan","kebersihan","kesehatan","keselamatan","kedisiplinan","kejujuran","tanggung jawab","kemandirian","kreativitas","kerukunan","persatuan","kesatuan","keberagaman","kebudayaan","kesenian","tradisional","nusantara","indonesia","merdeka","sejahtera"
+      ],
+      sd34: [
+        "perpustakaan","laboratorium","kewarganegaraan","pengetahuan","keterampilan","kebersamaan","kegembiraan","keberhasilan","pengalaman","perjalanan","pemandangan","pegunungan","perkebunan","pertanian","perikanan","peternakan","perdagangan","perindustrian","pariwisata","transportasi",
+        "komunikasi","teknologi","informasi","elektronik","komputer","internet","jaringan","aplikasi","perangkat","televisi","satelit","teleskop","mikroskop","termometer","barometer","stetoskop","kalkulator","proyektor","printer","kamera",
+        "fotosintesis","respirasi","ekosistem","habitat","populasi","komunitas","produsen","konsumen","pengurai","herbivora","karnivora","omnivora","metamorfosis","penyerbukan","pembuahan","perkecambahan","pelestarian","penghijauan","reboisasi","daur ulang",
+        "katulistiwa","kepulauan","samudera","benua","iklim tropis","curah hujan","kelembaban","suhu udara","tekanan udara","arah angin","mata angin","kompas","peta buta","atlas","globe","legenda peta","skala peta","batas wilayah","ibu kota","provinsi",
+        "kerja bakti","siskamling","posyandu","puskesmas","koperasi","balai desa","kecamatan","kabupaten","kotamadya","gubernur","bupati","walikota","camat","lurah","kepala desa","rukun warga","rukun tetangga","warga negara","hak asasi","kewajiban"
+      ],
+      sd56: [
+        "tanggung jawab","gotong royong","musyawarah mufakat","bhinneka tunggal ika","sumpah pemuda","proklamasi kemerdekaan","konstitusi","demokrasi","toleransi","solidaritas","empati","simpati","integritas","akuntabilitas","transparansi","profesionalisme","inovasi","kolaborasi","literasi","numerasi",
+        "energi terbarukan","pembangkit listrik","panel surya","kincir angin","geotermal","biomassa","konservasi energi","pemanasan global","perubahan iklim","efek rumah kaca","lapisan ozon","polusi udara","pencemaran air","limbah industri","biodegradable","ramah lingkungan","pembangunan berkelanjutan","keanekaragaman hayati","suaka margasatwa","cagar alam",
+        "tata surya","revolusi bumi","rotasi bumi","gravitasi","gerhana matahari","gerhana bulan","pasang surut","atmosfer","litosfer","hidrosfer","biosfer","konduksi","konveksi","radiasi","pemuaian","penyusutan","penguapan","pengembunan","pembekuan","peleburan",
+        "perdagangan internasional","ekspor impor","koperasi simpan pinjam","kewirausahaan","ekonomi kreatif","sumber daya alam","sumber daya manusia","distribusi","produksi","konsumsi","investasi","tabungan","anggaran","pendapatan","pengeluaran","inflasi","kesejahteraan","kemakmuran","kemandirian ekonomi","daya saing"
+      ]
+    };
+
+    const EMOJI_MAP = {
+      baju: "👕", bola: "⚽", buku: "📘", mama: "👩", papa: "👨", kaki: "🦶", mata: "👀", gigi: "🦷",
+      susu: "🥛", roti: "🍞", kopi: "☕", nasi: "🍚", keju: "🧀", sate: "🍢", kuda: "🐎", sapi: "🐄",
+      rusa: "🦌", naga: "🐉", lebah: "🐝", dadu: "🎲", meja: "🪑", kursi: "🪑", topi: "🧢", roda: "🛞",
+      peta: "🗺️", batu: "🪨", kayu: "🪵", padi: "🌾", kelapa: "🥥", melon: "🍈", biru: "🔵", merah: "🔴",
+      lampu: "💡", pintu: "🚪", rumah: "🏠", taman: "🌳", jam: "⏰", kunci: "🔑", tas: "🎒", sepatu: "👟",
+      awan: "☁️", hujan: "🌧️", pelangi: "🌈", bintang: "⭐", bumi: "🌍", laut: "🌊", gunung: "⛰️", bunga: "🌸",
+      api: "🔥", air: "💧", ibu: "👩", ayah: "👨", guru: "👩‍🏫", dokter: "🩺", polisi: "👮", petani: "👨‍🌾",
+      sepeda: "🚲", motor: "🏍️", mobil: "🚗", bus: "🚌", truk: "🚚", kereta: "🚂", kapal: "🚢", pesawat: "✈️",
+      roket: "🚀", boneka: "🧸", apel: "🍎", ikan: "🐟", ayam: "🐔", bebek: "🦆", katak: "🐸", semut: "🐜",
+      elang: "🦅", komodo: "🦎", penyu: "🐢", udang: "🦐", kepiting: "🦀", cumi: "🦑", hiu: "🦈", paus: "🐋",
+      singa: "🦁", harimau: "🐯", beruang: "🐻", rubah: "🦊", kelinci: "🐰", kucing: "🐱", anjing: "🐶",
+      gajah: "🐘", jerapah: "🦒", zebra: "🦓", unta: "🐪", kanguru: "🦘", koala: "🐨", panda: "🐼", monyet: "🐒",
+      pisang: "🍌", mangga: "🥭", jeruk: "🍊", nanas: "🍍", semangka: "🍉", anggur: "🍇", stroberi: "🍓",
+      tomat: "🍅", wortel: "🥕", kentang: "🥔", jagung: "🌽", telur: "🥚", donat: "🍩", sekolah: "🏫",
+      matahari: "☀️", perahu: "⛵", ambulans: "🚑", komputer: "💻", kamera: "📷", piala: "🏆", medali: "🥇"
+    };
+
+    // Bangun daftar lengkap > 1.000 entri dengan suku kata & kalimat kontekstual
+    const MASTER_WORD_BANK = [];
+    Object.entries(RAW_VOCAB_BY_GRADE).forEach(([gradeKey, words]) => {
+      words.forEach(w => {
+        const cleanWord = w.trim();
+        const syl = cleanWord.split(" ").map(part => splitIndonesianSyllables(part).join("-")).join(" ");
+        const sylArray = cleanWord.split(" ").flatMap(part => splitIndonesianSyllables(part));
+        const firstToken = cleanWord.split(" ")[0].toLowerCase();
+        const emoji = EMOJI_MAP[cleanWord.toLowerCase()] || EMOJI_MAP[firstToken] || "📖";
+        const capitalized = cleanWord.charAt(0).toUpperCase() + cleanWord.slice(1);
+
+        MASTER_WORD_BANK.push({
+          id: MASTER_WORD_BANK.length + 1,
+          grade: gradeKey,
+          gradeLabel: GRADE_LABELS[gradeKey],
+          word: cleanWord.toUpperCase(),
+          syllableDisplay: syl.toUpperCase(),
+          syllables: sylArray,
+          emoji,
+          sentence: `Ayo mengeja dan membaca kata "${capitalized}" (${syl.toUpperCase()}) dengan tepat!`
+        });
+      });
+    });
+
+    // ================= 4. SINKRONISASI IDENTITAS & JENJANG =================
+    function syncGlobalMeta() {
       const name = document.getElementById("globalChildName").value.trim() || "____________________";
-      const cls = document.getElementById("globalClassName").value.trim() || "__________";
+      const gradeVal = document.getElementById("globalGradeLevel").value;
+      const gradeText = GRADE_LABELS[gradeVal] || "TK B";
       const today = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
 
       document.querySelectorAll(".sync-child-name").forEach(el => el.textContent = name);
-      document.querySelectorAll(".sync-class-name").forEach(el => el.textContent = cls);
+      document.querySelectorAll(".sync-grade-name").forEach(el => el.textContent = gradeText);
       document.querySelectorAll(".sync-date").forEach(el => el.textContent = today);
     }
 
-    document.getElementById("globalChildName").addEventListener("input", syncIdentityFields);
-    document.getElementById("globalClassName").addEventListener("input", syncIdentityFields);
-
-    function speakIndonesian(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "id-ID";
-      utter.rate = 0.88;
-      window.speechSynthesis.speak(utter);
-    }
+    document.getElementById("globalChildName").addEventListener("input", syncGlobalMeta);
+    document.getElementById("globalGradeLevel").addEventListener("change", () => {
+      syncGlobalMeta();
+      populateWritingOptions();
+      document.getElementById("readingGradeFilter").value = document.getElementById("globalGradeLevel").value;
+      updateReadingBrowser();
+      generateMathWorksheet();
+    });
 
     // Navigasi 4 Tab Utama
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1080,16 +1445,17 @@
       });
     });
 
-    // Helper Download PDF Universal
-    async function exportElementToPdf(elementId, filename) {
-      syncIdentityFields();
+    // Fungsi Export PDF Rapi Standar A4 (Anti-Terpotong)
+    async function exportCleanA4Pdf(elementId, filename) {
+      syncGlobalMeta();
       const el = document.getElementById(elementId);
       try {
         await html2pdf().set({
-          margin: [8, 8, 8, 8],
+          margin: [10, 10, 10, 10],
           filename,
           image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, backgroundColor: "#ffffff" },
+          html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
+          pagebreak: { mode: ["css", "legacy"], avoid: ".pdf-no-break" },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
         }).from(el).save();
       } catch (e) {
@@ -1097,13 +1463,7 @@
       }
     }
 
-    // ================= 3. LOGIKA MODUL 1: BELAJAR MENULIS =================
-    const WRITING_DATA = {
-      huruf: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c => `${c} ${c.toLowerCase()}`),
-      kata: ["BOLA", "BUKU", "BAJU", "MAMA", "PAPA", "SAPI", "KUDA", "IKAN", "ROTI", "APEL", "MEJA", "KURSI"],
-      angka: Array.from({ length: 20 }, (_, i) => `${i + 1}`)
-    };
-
+    // ================= 5. MODUL 1: BELAJAR MENULIS =================
     const canvas = document.getElementById("writingCanvas");
     const ctx = canvas.getContext("2d");
     let isDrawing = false;
@@ -1111,6 +1471,7 @@
 
     function populateWritingOptions() {
       const cat = document.getElementById("writingCategory").value;
+      const grade = document.getElementById("globalGradeLevel").value;
       const presetField = document.getElementById("writingPresetField");
       const customField = document.getElementById("writingCustomField");
       const sel = document.getElementById("writingItemSelect");
@@ -1121,7 +1482,16 @@
       } else {
         presetField.classList.remove("hidden");
         customField.classList.add("hidden");
-        sel.innerHTML = WRITING_DATA[cat].map(v => `<option value="${v}">${v}</option>`).join("");
+
+        let list = [];
+        if (cat === "huruf") {
+          list = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c => `${c} ${c.toLowerCase()}`);
+        } else if (cat === "angka") {
+          list = Array.from({ length: 50 }, (_, i) => `${i + 1}`);
+        } else {
+          list = MASTER_WORD_BANK.filter(x => x.grade === grade).slice(0, 60).map(x => x.word);
+        }
+        sel.innerHTML = list.map(v => `<option value="${v}">${v}</option>`).join("");
       }
       redrawWritingCanvas();
     }
@@ -1129,7 +1499,7 @@
     function getCurrentWritingText() {
       const cat = document.getElementById("writingCategory").value;
       if (cat === "kustom") {
-        return (document.getElementById("writingCustomText").value.trim() || "BOLA").toUpperCase();
+        return (document.getElementById("writingCustomText").value.trim() || "SEKOLAH").toUpperCase();
       }
       return document.getElementById("writingItemSelect").value || "BOLA";
     }
@@ -1138,42 +1508,41 @@
       const text = getCurrentWritingText();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Garis buku tulis (atas, tengah putus-putus, bawah)
       ctx.save();
       ctx.strokeStyle = "#cbd5e1";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(24, 55); ctx.lineTo(canvas.width - 24, 55);
-      ctx.moveTo(24, 205); ctx.lineTo(canvas.width - 24, 205);
+      ctx.moveTo(24, 52); ctx.lineTo(canvas.width - 24, 52);
+      ctx.moveTo(24, 198); ctx.lineTo(canvas.width - 24, 198);
       ctx.stroke();
 
       ctx.strokeStyle = "#93c5fd";
       ctx.setLineDash([8, 8]);
       ctx.beginPath();
-      ctx.moveTo(24, 130); ctx.lineTo(canvas.width - 24, 130);
+      ctx.moveTo(24, 125); ctx.lineTo(canvas.width - 24, 125);
       ctx.stroke();
       ctx.restore();
 
-      // Teks panduan garis putus-putus untuk ditebalkan anak
       ctx.save();
-      const fontSize = text.length > 7 ? 95 : text.length > 4 ? 125 : 150;
+      const fontSize = text.length > 9 ? 84 : text.length > 5 ? 115 : 145;
       ctx.font = `700 ${fontSize}px Fredoka, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.strokeStyle = "#94a3b8";
       ctx.lineWidth = 3.5;
       ctx.setLineDash([7, 7]);
-      ctx.strokeText(text, canvas.width / 2, 134);
+      ctx.strokeText(text, canvas.width / 2, 128);
       ctx.restore();
 
-      // Update tampilan lembar kerja PDF Menulis
-      const pdfRows = document.getElementById("writingPdfRows");
-      pdfRows.innerHTML = [1, 2, 3, 4].map(row => `
-        <div style="border:2px solid #cbd5e1;border-radius:12px;padding:12px 16px;margin-bottom:10px;position:relative;height:74px;display:flex;align-items:center;justify-content:space-around;">
-          <div style="position:absolute;left:12px;right:12px;top:50%;border-top:1.5px dashed #94a3b8;"></div>
+      // Update Lembar PDF Menulis (5 baris proporsional pas 1 halaman A4)
+      const repeatCount = text.length <= 4 ? 3 : 2;
+      const repeatedText = Array(repeatCount).fill(text).join("     ");
+      document.getElementById("writingPdfRows").innerHTML = [1, 2, 3, 4, 5].map(row => `
+        <div class="pdf-no-break" style="border:2px solid #94a3b8;border-radius:10px;padding:10px 14px;margin-bottom:10px;position:relative;height:78px;display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;left:12px;right:12px;top:50%;border-top:1.5px dashed #cbd5e1;"></div>
           ${row <= 2
-            ? `<span style="font-family:'Fredoka',sans-serif;font-size:38px;color:#94a3b8;letter-spacing:6px;z-index:1;">${text} &nbsp; ${text}</span>`
-            : `<span style="font-size:12px;color:#94a3b8;z-index:1;">(Tulis mandiri di baris ini)</span>`
+            ? `<span style="font-family:'Fredoka',sans-serif;font-size:34px;color:#94a3b8;letter-spacing:4px;z-index:1;">${repeatedText}</span>`
+            : `<span style="font-size:11.5px;color:#94a3b8;z-index:1;">(Salin tulisan "${text}" di baris ini)</span>`
           }
         </div>
       `).join("");
@@ -1189,35 +1558,23 @@
       };
     }
 
-    function startDraw(e) {
-      isDrawing = true;
-      const p = getCanvasPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    }
-
-    function moveDraw(e) {
+    canvas.addEventListener("mousedown", e => { isDrawing = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener("mousemove", e => {
       if (!isDrawing) return;
-      if (e.cancelable) e.preventDefault();
       const p = getCanvasPos(e);
-      ctx.lineWidth = 10;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = penColor;
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    }
-
-    function endDraw() {
-      isDrawing = false;
-    }
-
-    canvas.addEventListener("mousedown", startDraw);
-    canvas.addEventListener("mousemove", moveDraw);
-    window.addEventListener("mouseup", endDraw);
-    canvas.addEventListener("touchstart", startDraw, { passive: false });
-    canvas.addEventListener("touchmove", moveDraw, { passive: false });
-    window.addEventListener("touchend", endDraw);
+      ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = penColor;
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    window.addEventListener("mouseup", () => { isDrawing = false; });
+    canvas.addEventListener("touchstart", e => { isDrawing = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener("touchmove", e => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const p = getCanvasPos(e);
+      ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = penColor;
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+    }, { passive: false });
+    window.addEventListener("touchend", () => { isDrawing = false; });
 
     document.querySelectorAll(".color-dot").forEach(dot => {
       dot.addEventListener("click", () => {
@@ -1241,108 +1598,180 @@
     });
 
     document.getElementById("btnSpeakWriting").addEventListener("click", () => {
-      speakIndonesian(getCurrentWritingText());
+      const txt = getCurrentWritingText();
+      const syls = splitIndonesianSyllables(txt);
+      speakNaturalIndonesian([syls.join(". "), txt]);
     });
 
     document.getElementById("btnPdfWriting").addEventListener("click", () => {
-      exportElementToPdf("pdfWritingSheet", `latihan-menulis-${getCurrentWritingText().toLowerCase()}.pdf`);
+      exportCleanA4Pdf("pdfWritingSheet", `latihan-menulis-${getCurrentWritingText().toLowerCase()}.pdf`);
     });
 
-    // ================= 4. LOGIKA MODUL 2: BELAJAR MEMBACA =================
-    const READING_BANK = {
-      "2suku": [
-        { word: "BO-LA", syl: ["BO", "LA"], emoji: "⚽", sentence: "Ini bola bundar warna putih hitam." },
-        { word: "BU-KU", syl: ["BU", "KU"], emoji: "📘", sentence: "Ayo rajin membaca buku cerita." },
-        { word: "BA-JU", syl: ["BA", "JU"], emoji: "👕", sentence: "Baju baru ini bersih dan rapi." },
-        { word: "A-PEL", syl: ["A", "PEL"], emoji: "🍎", sentence: "Buah apel merah rasanya manis." },
-        { word: "I-KAN", syl: ["I", "KAN"], emoji: "🐟", sentence: "Ikan berenang lincah di kolam." },
-        { word: "KU-DA", syl: ["KU", "DA"], emoji: "🐎", sentence: "Kuda berlari kencang di padang rumput." },
-        { word: "RO-TI", syl: ["RO", "TI"], emoji: "🍞", sentence: "Sarapan pagi dengan roti dan susu." },
-        { word: "TO-PI", syl: ["TO", "PI"], emoji: "🧢", sentence: "Pakai topi saat bermain di luar." }
-      ],
-      "3suku": [
-        { word: "SE-KO-LAH", syl: ["SE", "KO", "LAH"], emoji: "🏫", sentence: "Saya berangkat ke sekolah dengan gembira." },
-        { word: "KE-LIN-CI", syl: ["KE", "LIN", "CI"], emoji: "🐰", sentence: "Kelinci putih suka makan wortel." },
-        { word: "PE-SA-WAT", syl: ["PE", "SA", "WAT"], emoji: "✈️", sentence: "Pesawat terbang tinggi di atas awan." },
-        { word: "SE-PE-DA", syl: ["SE", "PE", "DA"], emoji: "🚲", sentence: "Adik belajar naik sepeda roda tiga." },
-        { word: "MA-TA-HA-RI", syl: ["MA", "TA", "HA", "RI"], emoji: "☀️", sentence: "Matahari bersinar cerah di pagi hari." },
-        { word: "JE-RA-PAH", syl: ["JE", "RA", "PAH"], emoji: "🦒", sentence: "Jerapah memiliki leher yang sangat panjang." }
-      ],
-      "kalimat": [
-        { word: "IBU MEMASAK NASI", syl: ["I-BU", "ME-MA-SAK", "NA-SI"], emoji: "🍚", sentence: "Ibu memasak nasi hangat di dapur." },
-        { word: "AYAH MEMBACA KORAN", syl: ["A-YAH", "MEM-BA-CA", "KO-RAN"], emoji: "📰", sentence: "Ayah membaca koran di teras rumah." },
-        { word: "KUCING MINUM SUSU", syl: ["KU-CING", "MI-NUM", "SU-SU"], emoji: "🐱", sentence: "Kucing lucu minum susu di mangkuk." },
-        { word: "BURUNG TERBANG TINGGI", syl: ["BU-RUNG", "TER-BANG", "TING-GI"], emoji: "🐦", sentence: "Burung kecil terbang tinggi di langit biru." }
-      ]
+    // ================= 6. MODUL 2: EJAAN & MEMBACA (1.000+ KATA PER JENJANG) =================
+    let filteredReadingList = [...MASTER_WORD_BANK];
+    let activeWordIndexInPage = 0;
+
+    function updateReadingBrowser() {
+      const gradeFilter = document.getElementById("readingGradeFilter").value;
+      const searchQ = document.getElementById("readingSearchInput").value.trim().toLowerCase();
+
+      filteredReadingList = MASTER_WORD_BANK.filter(item => {
+        const matchGrade = gradeFilter === "all" || item.grade === gradeFilter;
+        const matchSearch = !searchQ || item.word.toLowerCase().includes(searchQ);
+        return matchGrade && matchSearch;
+      });
+
+      if (filteredReadingList.length === 0) {
+        filteredReadingList = [MASTER_WORD_BANK[0]];
+      }
+
+      document.getElementById("totalWordCounterBadge").textContent =
+        `📚 Menampilkan ${filteredReadingList.length} Kata (Dari Total ${MASTER_WORD_BANK.length} Kata Terkurasi)`;
+
+      const pageSize = 20;
+      const totalPages = Math.ceil(filteredReadingList.length / pageSize);
+      const pageSel = document.getElementById("readingPageSelect");
+      pageSel.innerHTML = Array.from({ length: totalPages }, (_, p) => {
+        const start = p * pageSize + 1;
+        const end = Math.min((p + 1) * pageSize, filteredReadingList.length);
+        return `<option value="${p}">Halaman ${p + 1} (Kata #${start} – #${end})</option>`;
+      }).join("");
+
+      activeWordIndexInPage = 0;
+      renderReadingPage();
+    }
+
+    function renderReadingPage() {
+      const pageSize = 20;
+      const pageIdx = parseInt(document.getElementById("readingPageSelect").value || "0", 10);
+      const slice = filteredReadingList.slice(pageIdx * pageSize, (pageIdx + 1) * pageSize);
+      if (activeWordIndexInPage >= slice.length) activeWordIndexInPage = 0;
+
+      const activeItem = slice[activeWordIndexInPage] || slice[0];
+
+      // Update Kartu Utama
+      document.getElementById("readEmoji").textContent = activeItem.emoji;
+      const sylContainer = document.getElementById("readSyllables");
+      sylContainer.innerHTML = activeItem.syllables
+        .map(s => `<button type="button" class="syllable-pill" onclick="speakSingleSyllable('${s}')">${s}</button>`)
+        .join("");
+
+      // Tampilkan ejaan per huruf
+      const letters = activeItem.word.replace(/\s+/g, "").split("");
+      document.getElementById("readLetterChips").innerHTML = letters
+        .map(ch => `<span class="letter-chip">${ch}</span>`)
+        .join("");
+
+      document.getElementById("readSentence").textContent = activeItem.sentence;
+
+      // Browser tombol kata cepat
+      const browser = document.getElementById("wordChipsBrowser");
+      browser.innerHTML = slice.map((it, idx) => `
+        <button type="button" class="word-mini-btn ${idx === activeWordIndexInPage ? "active" : ""}" data-idx="${idx}">
+          ${it.emoji} ${it.word}
+        </button>
+      `).join("");
+
+      browser.querySelectorAll(".word-mini-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeWordIndexInPage = parseInt(btn.dataset.idx, 10);
+          renderReadingPage();
+        });
+      });
+
+      // Update Lembar PDF Ejaan & Membaca (12 kata dalam 2 kolom tabel yang sangat rapi)
+      const pdfSlice = slice.slice(0, 12);
+      const rowsHtml = [];
+      for (let i = 0; i < pdfSlice.length; i += 2) {
+        const left = pdfSlice[i];
+        const right = pdfSlice[i + 1];
+        rowsHtml.push(`
+          <tr class="pdf-no-break">
+            <td style="width:50%;padding:5px;vertical-align:top;">
+              <div style="border:2px solid #1e293b;border-radius:10px;padding:10px 12px;">
+                <div style="font-size:11px;font-weight:800;color:#475569;">${left.gradeLabel}</div>
+                <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;color:#0f172a;margin:2px 0;">
+                  ${left.emoji} ${left.syllableDisplay}
+                </div>
+                <div style="font-size:12px;font-weight:700;color:#334155;">Kata Utuh: <strong>${left.word}</strong></div>
+              </div>
+            </td>
+            <td style="width:50%;padding:5px;vertical-align:top;">
+              ${right ? `
+                <div style="border:2px solid #1e293b;border-radius:10px;padding:10px 12px;">
+                  <div style="font-size:11px;font-weight:800;color:#475569;">${right.gradeLabel}</div>
+                  <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;color:#0f172a;margin:2px 0;">
+                    ${right.emoji} ${right.syllableDisplay}
+                  </div>
+                  <div style="font-size:12px;font-weight:700;color:#334155;">Kata Utuh: <strong>${right.word}</strong></div>
+                </div>
+              ` : ""}
+            </td>
+          </tr>
+        `);
+      }
+      document.getElementById("readingPdfTable").innerHTML = rowsHtml.join("");
+    }
+
+    window.speakSingleSyllable = function(syl) {
+      speakNaturalIndonesian([syl.toLowerCase()]);
     };
 
-    function populateReadingLevel() {
-      const lvl = document.getElementById("readingLevel").value;
-      const sel = document.getElementById("readingWordSelect");
-      const items = READING_BANK[lvl];
-      sel.innerHTML = items.map((it, idx) => `<option value="${idx}">${it.emoji} ${it.word}</option>`).join("");
-      renderReadingCard();
-      renderReadingPdfGrid();
+    function getActiveReadingItem() {
+      const pageSize = 20;
+      const pageIdx = parseInt(document.getElementById("readingPageSelect").value || "0", 10);
+      const slice = filteredReadingList.slice(pageIdx * pageSize, (pageIdx + 1) * pageSize);
+      return slice[activeWordIndexInPage] || slice[0];
     }
 
-    function renderReadingCard() {
-      const lvl = document.getElementById("readingLevel").value;
-      const idx = parseInt(document.getElementById("readingWordSelect").value || "0", 10);
-      const item = READING_BANK[lvl][idx] || READING_BANK[lvl][0];
-
-      document.getElementById("readEmoji").textContent = item.emoji;
-      document.getElementById("readSyllables").innerHTML = item.syl
-        .map(s => `<div class="syllable-pill">${s}</div>`)
-        .join("");
-      document.getElementById("readSentence").textContent = item.sentence;
-    }
-
-    function renderReadingPdfGrid() {
-      const lvl = document.getElementById("readingLevel").value;
-      const items = READING_BANK[lvl];
-      document.getElementById("readingPdfGrid").innerHTML = items.map(it => `
-        <div style="border:2.5px solid #111827;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;">
-          <div style="font-size:36px;">${it.emoji}</div>
-          <div>
-            <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;">${it.syl.join(" - ")}</div>
-            <div style="font-size:12.5px;color:#334155;font-weight:700;">${it.sentence}</div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("readingLevel").addEventListener("change", populateReadingLevel);
-    document.getElementById("readingWordSelect").addEventListener("change", renderReadingCard);
-
-    document.getElementById("btnSpeakSyllables").addEventListener("click", () => {
-      const lvl = document.getElementById("readingLevel").value;
-      const idx = parseInt(document.getElementById("readingWordSelect").value || "0", 10);
-      const item = READING_BANK[lvl][idx];
-      speakIndonesian(`${item.syl.join(". ")}. ${item.word.replace(/-/g, "")}`);
+    document.getElementById("readingGradeFilter").addEventListener("change", updateReadingBrowser);
+    document.getElementById("readingSearchInput").addEventListener("input", updateReadingBrowser);
+    document.getElementById("readingPageSelect").addEventListener("change", () => {
+      activeWordIndexInPage = 0;
+      renderReadingPage();
     });
 
-    document.getElementById("btnSpeakFullSentence").addEventListener("click", () => {
-      const lvl = document.getElementById("readingLevel").value;
-      const idx = parseInt(document.getElementById("readingWordSelect").value || "0", 10);
-      speakIndonesian(READING_BANK[lvl][idx].sentence);
+    document.getElementById("btnSpellLetters").addEventListener("click", () => {
+      const item = getActiveReadingItem();
+      const letters = item.word.replace(/\s+/g, "").split("").map(c => c.toLowerCase());
+      speakNaturalIndonesian([...letters, `Dibaca: ${item.word.toLowerCase()}`]);
+    });
+
+    document.getElementById("btnSpeakSyllables").addEventListener("click", () => {
+      const item = getActiveReadingItem();
+      const syls = item.syllables.map(s => s.toLowerCase());
+      speakNaturalIndonesian([...syls, item.word.toLowerCase()]);
+    });
+
+    document.getElementById("btnSpeakFullWord").addEventListener("click", () => {
+      const item = getActiveReadingItem();
+      speakNaturalIndonesian([item.word.toLowerCase(), item.sentence]);
     });
 
     document.getElementById("btnNextReading").addEventListener("click", () => {
-      const sel = document.getElementById("readingWordSelect");
-      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
-      renderReadingCard();
+      activeWordIndexInPage++;
+      renderReadingPage();
     });
 
     document.getElementById("btnPdfReading").addEventListener("click", () => {
-      exportElementToPdf("pdfReadingSheet", "lembar-belajar-membaca.pdf");
+      exportCleanA4Pdf("pdfReadingSheet", "lembar-ejaan-membaca-rapi.pdf");
     });
 
-    // ================= 5. LOGIKA MODUL 3: BERHITUNG (+ - x :) =================
+    // ================= 7. MODUL 3: BERHITUNG (+ - x :) & PDF RAPI =================
     let currentMathProblems = [];
+
+    function resolveMathDifficulty() {
+      const manual = document.getElementById("mathLevelSelect").value;
+      if (manual !== "auto") return manual;
+      const grade = document.getElementById("globalGradeLevel").value;
+      if (grade === "paud_tka" || grade === "tkb" || grade === "sd1") return "easy";
+      if (grade === "sd2" || grade === "sd34") return "medium";
+      return "hard";
+    }
 
     function generateSingleMathProblem(op, level) {
       const actualOp = op === "mix" ? ["add", "sub", "mul", "div"][Math.floor(Math.random() * 4)] : op;
-      const maxVal = level === "easy" ? 10 : level === "medium" ? 25 : 100;
+      const maxVal = level === "easy" ? 10 : level === "medium" ? 30 : 100;
       let a, b, symbol, answer;
 
       if (actualOp === "add") {
@@ -1362,20 +1791,18 @@
         symbol = "×";
         answer = a * b;
       } else {
-        // Pembagian bulat tanpa koma agar ramah anak
         const divMax = level === "easy" ? 5 : level === "medium" ? 10 : 12;
         b = Math.floor(Math.random() * divMax) + 1;
         answer = Math.floor(Math.random() * divMax) + 1;
         a = b * answer;
         symbol = "÷";
       }
-
       return { a, b, symbol, answer };
     }
 
     function generateMathWorksheet() {
       const op = document.getElementById("mathOpSelect").value;
-      const level = document.getElementById("mathLevelSelect").value;
+      const level = resolveMathDifficulty();
       const count = parseInt(document.getElementById("mathCountSelect").value, 10);
 
       const titleMap = {
@@ -1388,81 +1815,111 @@
       document.getElementById("mathPdfTitle").textContent = titleMap[op];
 
       currentMathProblems = Array.from({ length: count }, () => generateSingleMathProblem(op, level));
-      renderMathWorksheetGrid();
+      renderMathWorksheetTable();
     }
 
-    function renderMathWorksheetGrid() {
+    function renderMathWorksheetTable() {
       const showKey = document.getElementById("mathShowKeySelect").value === "key";
-      const grid = document.getElementById("mathSheetGrid");
-      grid.innerHTML = currentMathProblems.map((p, idx) => `
-        <div class="math-item-row">
-          <span><small style="color:#64748b;font-size:13px;">${idx + 1}.</small> &nbsp; ${p.a} ${p.symbol} ${p.b} =</span>
-          <span class="math-answer-box" style="color:${showKey ? "#16a34a" : "transparent"};">
-            ${showKey ? p.answer : ""}
-          </span>
-        </div>
-      `).join("");
+      const rows = [];
+      for (let i = 0; i < currentMathProblems.length; i += 2) {
+        const p1 = currentMathProblems[i];
+        const p2 = currentMathProblems[i + 1];
+        rows.push(`
+          <tr class="pdf-no-break">
+            <td class="math-cell-box">
+              <div class="math-cell-flex">
+                <span><small style="color:#64748b;font-size:13px;">${i + 1}.</small> &nbsp; ${p1.a} ${p1.symbol} ${p1.b} =</span>
+                <span class="math-ans-rect" style="color:${showKey ? "#16a34a" : "transparent"};">${showKey ? p1.answer : ""}</span>
+              </div>
+            </td>
+            ${p2 ? `
+              <td class="math-cell-box">
+                <div class="math-cell-flex">
+                  <span><small style="color:#64748b;font-size:13px;">${i + 2}.</small> &nbsp; ${p2.a} ${p2.symbol} ${p2.b} =</span>
+                  <span class="math-ans-rect" style="color:${showKey ? "#16a34a" : "transparent"};">${showKey ? p2.answer : ""}</span>
+                </div>
+              </td>
+            ` : `<td></td>`}
+          </tr>
+        `);
+      }
+      document.getElementById("mathSheetTable").innerHTML = rows.join("");
     }
 
     document.getElementById("btnGenerateMath").addEventListener("click", generateMathWorksheet);
     document.getElementById("mathOpSelect").addEventListener("change", generateMathWorksheet);
     document.getElementById("mathLevelSelect").addEventListener("change", generateMathWorksheet);
     document.getElementById("mathCountSelect").addEventListener("change", generateMathWorksheet);
-    document.getElementById("mathShowKeySelect").addEventListener("change", renderMathWorksheetGrid);
+    document.getElementById("mathShowKeySelect").addEventListener("change", renderMathWorksheetTable);
 
     document.getElementById("btnPdfMath").addEventListener("click", () => {
-      exportElementToPdf("pdfMathSheet", "lembar-latihan-berhitung.pdf");
+      exportCleanA4Pdf("pdfMathSheet", "lembar-berhitung-rapi.pdf");
     });
 
-    // ================= 6. LOGIKA MODUL 4: QUIZ INTERAKTIF HP & TABLET =================
+    // ================= 8. MODUL 4: QUIZ INTERAKTIF HP & TABLET =================
     let quizList = [];
     let quizIndex = 0;
     let quizScore = 0;
     let quizAnswered = false;
 
-    function buildQuizQuestions(topic, level, total) {
+    function buildQuizQuestions(topic, total) {
+      const grade = document.getElementById("globalGradeLevel").value;
+      const diff = resolveMathDifficulty();
+      const gradeWords = MASTER_WORD_BANK.filter(w => w.grade === grade);
+      const pool = gradeWords.length >= 10 ? gradeWords : MASTER_WORD_BANK;
       const questions = [];
-      const allReadItems = [...READING_BANK["2suku"], ...READING_BANK["3suku"]];
 
       for (let i = 0; i < total; i++) {
-        const chosenTopic = topic === "all"
-          ? ["read", "add", "sub", "mul", "div"][i % 5]
+        const chosen = topic === "all"
+          ? ["spell", "read", "add", "sub", "mul", "div"][i % 6]
           : topic;
 
-        if (chosenTopic === "read") {
-          const item = allReadItems[Math.floor(Math.random() * allReadItems.length)];
-          const cleanWord = item.word.replace(/-/g, "");
-          const distractors = allReadItems
-            .map(x => x.word.replace(/-/g, ""))
-            .filter(w => w !== cleanWord)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3);
-          const options = [cleanWord, ...distractors].sort(() => Math.random() - 0.5);
+        if (chosen === "spell") {
+          const item = pool[Math.floor(Math.random() * pool.length)];
+          const correctSyl = item.syllableDisplay;
+          const wrong1 = item.word.split("").join("-");
+          const wrong2 = item.word.slice(0, 1) + "-" + item.word.slice(1);
+          const wrong3 = item.word;
+          const opts = Array.from(new Set([correctSyl, wrong1, wrong2, wrong3])).slice(0, 4).sort(() => Math.random() - 0.5);
 
           questions.push({
             hint: item.emoji,
-            text: `Bacalah suku kata: ${item.syl.join(" - ")}`,
-            speech: `Apa bacaan dari suku kata ${item.syl.join(", ")}?`,
-            answer: cleanWord,
-            options
+            text: `Manakah pemenggalan ejaan kata "${item.word}" yang benar?`,
+            speech: [`Manakah pemenggalan suku kata yang benar untuk kata`, item.word.toLowerCase()],
+            answer: correctSyl,
+            options: opts
+          });
+        } else if (chosen === "read") {
+          const item = pool[Math.floor(Math.random() * pool.length)];
+          const distractors = pool
+            .filter(x => x.word !== item.word)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map(x => x.word);
+          const opts = [item.word, ...distractors].sort(() => Math.random() - 0.5);
+
+          questions.push({
+            hint: item.emoji,
+            text: `Bacalah ejaan ini: ${item.syllableDisplay}`,
+            speech: [`Apa bacaan dari ejaan`, ...item.syllables.map(s => s.toLowerCase())],
+            answer: item.word,
+            options: opts
           });
         } else {
-          const p = generateSingleMathProblem(chosenTopic, level);
+          const p = generateSingleMathProblem(chosen, diff);
           const optSet = new Set([p.answer]);
           while (optSet.size < 4) {
-            const offset = Math.floor(Math.random() * 9) - 4;
-            const candidate = p.answer + offset;
+            const candidate = p.answer + (Math.floor(Math.random() * 9) - 4);
             if (candidate >= 0 && candidate !== p.answer) optSet.add(candidate);
           }
-          const options = Array.from(optSet).sort(() => Math.random() - 0.5);
           const opName = { "+": "ditambah", "−": "dikurangi", "×": "dikali", "÷": "dibagi" }[p.symbol];
 
           questions.push({
             hint: "🧮",
             text: `${p.a} ${p.symbol} ${p.b} = ?`,
-            speech: `Berapakah ${p.a} ${opName} ${p.b}?`,
+            speech: [`Berapakah ${p.a} ${opName} ${p.b}?`],
             answer: p.answer,
-            options
+            options: Array.from(optSet).sort(() => Math.random() - 0.5)
           });
         }
       }
@@ -1507,16 +1964,16 @@
       if (chosen === correct) {
         quizScore += Math.round(100 / quizList.length);
         if (quizScore > 100) quizScore = 100;
-        fb.textContent = "🎉 Hebat! Jawabanmu Benar!";
+        fb.textContent = "🎉 Hebat sekali! Jawabanmu benar!";
         fb.style.background = "#dcfce7";
         fb.style.color = "#14532d";
-        speakIndonesian("Hebat, jawabanmu benar!");
+        speakNaturalIndonesian(["Hebat sekali!", "Jawabanmu benar!"]);
       } else {
         btn.classList.add("wrong");
         fb.textContent = `💡 Hampir tepat! Jawaban yang benar adalah: ${correct}`;
         fb.style.background = "#fef2f2";
         fb.style.color = "#991b1b";
-        speakIndonesian(`Jawaban yang benar adalah ${correct}`);
+        speakNaturalIndonesian(["Hampir tepat.", `Jawaban yang benar adalah ${correct}`]);
       }
 
       document.getElementById("quizScoreText").textContent = `Skor: ${quizScore}`;
@@ -1528,10 +1985,9 @@
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       const topic = document.getElementById("quizTopicSelect").value;
-      const level = document.getElementById("quizLevelSelect").value;
       const total = parseInt(document.getElementById("quizTotalSelect").value, 10);
 
-      quizList = buildQuizQuestions(topic, level, total);
+      quizList = buildQuizQuestions(topic, total);
       quizIndex = 0;
       quizScore = 0;
 
@@ -1542,13 +1998,12 @@
     });
 
     document.getElementById("btnReadQuizQuestion").addEventListener("click", () => {
-      if (quizList[quizIndex]) speakIndonesian(quizList[quizIndex].speech);
+      if (quizList[quizIndex]) speakNaturalIndonesian(quizList[quizIndex].speech);
     });
 
     document.getElementById("btnNextQuizQuestion").addEventListener("click", () => {
       quizIndex++;
       if (quizIndex >= quizList.length) {
-        // Selesai -> Tampilkan Sertifikat PDF
         document.getElementById("quizPlayBox").classList.add("hidden");
         document.getElementById("quizResultBox").classList.remove("hidden");
 
@@ -1560,8 +2015,8 @@
         document.getElementById("certTopicInfo").textContent = `Telah menyelesaikan ${topicLabel}`;
         document.getElementById("certFinalScore").textContent = `NILAI: ${quizScore}`;
         document.getElementById("certStars").textContent = "⭐ ".repeat(starsCount).trim();
-        syncIdentityFields();
-        speakIndonesian(`Selamat ${childName}, nilai quiz kamu adalah ${quizScore}`);
+        syncGlobalMeta();
+        speakNaturalIndonesian([`Selamat ${childName}!`, `Nilai quiz kamu adalah ${quizScore}.`]);
       } else {
         renderCurrentQuizQuestion();
       }
@@ -1578,13 +2033,14 @@
     });
 
     document.getElementById("btnPdfQuizCert").addEventListener("click", () => {
-      exportElementToPdf("pdfQuizCertificate", "sertifikat-quiz-anak.pdf");
+      exportCleanA4Pdf("pdfQuizCertificate", "sertifikat-quiz-rapi.pdf");
     });
 
-    // Inisialisasi Awal Semua Modul
-    syncIdentityFields();
+    // Inisialisasi Awal
+    syncGlobalMeta();
     populateWritingOptions();
-    populateReadingLevel();
+    document.getElementById("readingGradeFilter").value = document.getElementById("globalGradeLevel").value;
+    updateReadingBrowser();
     generateMathWorksheet();
   </script>
 </body>

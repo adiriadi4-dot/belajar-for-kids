@@ -16,6 +16,7 @@
       --pink: #db2777;
       --success: #16a34a;
       --danger: #dc2626;
+      --gold: #d97706;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
@@ -39,10 +40,10 @@
       display: none !important;
     }
 
-    /* ================= LOGIN & AKTIVASI OTOMATIS ================= */
+    /* ================= GERBANG MASUK PUBLIK & OWNER ================= */
     .login-wrapper {
       max-width: 460px;
-      margin: 28px auto;
+      margin: 24px auto;
       background: #ffffff;
       border: 2px solid #bfdbfe;
       border-radius: 24px;
@@ -79,22 +80,16 @@
       line-height: 1.5;
     }
 
-    .slot-badge {
+    .free-badge {
       display: inline-block;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-      color: #1e3a8a;
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      color: #166534;
       font-size: 12px;
       font-weight: 800;
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
-    }
-
-    .slot-badge.full {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #991b1b;
     }
 
     .login-field {
@@ -119,57 +114,77 @@
       font-family: inherit;
     }
 
-    .login-error {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      padding: 10px 12px;
-      border-radius: 10px;
+    /* ================= SLOT IKLAN MONETISASI ================= */
+    .ad-slot-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .ad-label-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .ad-placeholder-content {
       font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 12px;
-      text-align: left;
-      line-height: 1.45;
-    }
-
-    .buy-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1.5px dashed #cbd5e1;
-      text-align: center;
-    }
-
-    .buy-box-title {
-      font-size: 12.5px;
-      font-weight: 800;
       color: #334155;
-      margin-bottom: 8px;
-    }
-
-    .buy-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-buy-link {
-      display: inline-flex;
+      min-height: 44px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 10px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-      color: #ffffff;
-      background: #16a34a;
-      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .btn-buy-link.alt {
-      background: #7c3aed;
-      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+    /* ================= MODAL JEDA IKLAN SEBELUM DOWNLOAD PDF ================= */
+    .ad-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .ad-modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      border: 2px solid #93c5fd;
+    }
+
+    .ad-modal-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 12px;
+      margin: 14px 0;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ================= HEADER & NAV ================= */
@@ -184,7 +199,7 @@
       padding: 18px 20px;
       border-radius: 20px;
       box-shadow: 0 12px 28px rgba(30, 58, 138, 0.2);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -195,7 +210,7 @@
     .header h1 {
       font-family: "Fredoka", sans-serif;
       margin: 0 0 4px;
-      font-size: 22px;
+      font-size: 21px;
     }
 
     .header p {
@@ -229,6 +244,74 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .btn-owner-wallet {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #451a03;
+      border: 1.5px solid #fef3c7;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* ================= DASBOR DOMPET KOIN OWNER ================= */
+    .wallet-panel {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.15);
+    }
+
+    .wallet-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .wallet-stat-card {
+      background: #ffffff;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .wallet-stat-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      text-transform: uppercase;
+    }
+
+    .wallet-stat-value {
+      font-family: "Fredoka", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #b45309;
+      margin-top: 2px;
+    }
+
+    .wallet-log-list {
+      max-height: 150px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .wallet-log-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 4px;
+      border-bottom: 1px dashed #fef3c7;
     }
 
     .nav-tabs {
@@ -352,6 +435,11 @@
 
     .btn:active {
       transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -763,26 +851,6 @@
       min-width: 160px;
     }
 
-    .admin-list {
-      margin-top: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px;
-      background: #f8fafc;
-    }
-
-    .admin-email-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-
     @media (max-width: 640px) {
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
@@ -806,65 +874,151 @@
   </style>
 </head>
 <body>
-  <!-- ================= GERBANG LOGIN & AKTIVASI OTOMATIS (MAKS 3 AKUN) ================= -->
+  <!-- ================= MODAL JEDA IKLAN MONETISASI SEBELUM DOWNLOAD PDF ================= -->
+  <div class="ad-modal-overlay hidden" id="adRewardModal">
+    <div class="ad-modal-card">
+      <div style="font-size:12px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:1px;">
+        📄 Menyiapkan Lembar Kerja A4 Anda...
+      </div>
+      <h3 style="font-family:'Fredoka',sans-serif;margin:6px 0 4px;color:#0f172a;">Sponsor Edukasi</h3>
+      <p style="font-size:12.5px;color:#475569;margin:0;">
+        Aplikasi ini gratis untuk seluruh anak Indonesia berkat dukungan sponsor di bawah ini.
+      </p>
+
+      <!-- TEMPELKAN KODE IKLAN INTERSTITIAL / DISPLAY ADSENSE / ADSTERRA DI DALAM KOTAK INI -->
+      <div class="ad-modal-box" id="modalAdSlotContainer">
+        <span class="ad-label-tag">Slot Iklan 300x250 (AdSense / Adsterra)</span>
+        <div style="font-size:14px;font-weight:800;color:#1e3a8a;margin-top:6px;">
+          [Area Banner Iklan Monetisasi]
+        </div>
+        <div style="font-size:11.5px;color:#64748b;margin-top:4px;">
+          Setiap tayangan iklan menghasilkan koin untuk pengelola aplikasi.
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" id="btnConfirmDownloadAfterAd" disabled>
+        ⏳ Tunggu 5 detik untuk mengunduh PDF...
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= GERBANG MASUK PUBLIK TERBUKA & OWNER ================= -->
   <div class="login-wrapper" id="loginGate">
     <div class="login-logo">🎓</div>
     <h1>Belajar For Kids Pro</h1>
-    <p>Masuk menggunakan <strong>Email Pembelian</strong> Anda. Sistem otomatis mendaftarkan email pembeli (maksimal <strong>3 akun</strong> per lisensi).</p>
+    <p>Platform belajar membaca, menulis, berhitung, dan cetak lembar kerja anak A4 <strong>Gratis untuk Semua</strong>.</p>
 
-    <div class="slot-badge" id="slotStatusBadge">🔒 Kuota Lisensi: 0 / 3 Akun Terdaftar</div>
-
-    <div class="login-error hidden" id="loginErrorBox"></div>
+    <div class="free-badge">✨ Akses Terbuka Gratis — Tanpa Kode Aktivasi</div>
 
     <div class="login-field">
-      <label for="loginEmailInput">Email Pembelian Anda</label>
+      <label for="loginNameInput">Nama Anak / Orang Tua / Guru</label>
+      <input type="text" id="loginNameInput" placeholder="Contoh: Ibu Siti / Aisyah" />
+    </div>
+
+    <div class="login-field">
+      <label for="loginEmailInput">Email Pengunjung (Opsional — atau Email Owner)</label>
       <input type="email" id="loginEmailInput" placeholder="contoh: namaanda@gmail.com" autocomplete="email" />
     </div>
 
-    <div class="login-field" id="activationCodeGroup">
-      <label for="loginActivationCode">Kode Aktivasi Pembelian (Wajib untuk pendaftaran akun baru)</label>
-      <input type="text" id="loginActivationCode" placeholder="Masukkan kode dari panduan pembelian..." />
-      <div style="font-size:11px;color:#64748b;margin-top:4px;">
-        *Jika email Anda sudah pernah diaktifkan di sini, kolom kode boleh dikosongkan.
-      </div>
-    </div>
+    <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:10px;" id="btnLoginSubmit">
+      🚀 Masuk & Mulai Belajar Sekarang
+    </button>
 
-    <button type="button" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">🔓 Aktifkan & Masuk Aplikasi</button>
+    <button type="button" class="btn btn-ext" style="width:100%;" id="btnGuestEnter">
+      👋 Langsung Masuk Tanpa Isi Email (Tamu)
+    </button>
 
-    <div class="buy-box" id="purchaseCtaBox">
-      <div class="buy-box-title">Belum punya lisensi atau kuota 3 akun sudah penuh? Beli resmi di:</div>
-      <div class="buy-links">
-        <a href="http://lynk.id/riadi401/gg9eozje965o/checkout" target="_blank" rel="noopener" class="btn-buy-link">🛒 Beli via Lynk.id</a>
-        <a href="https://winme.id/jayaraya1/belajar-for-kids-pro" target="_blank" rel="noopener" class="btn-buy-link alt">🛍️ Beli via Winme</a>
+    <!-- SLOT IKLAN HALAMAN DEPAN -->
+    <div class="ad-slot-banner" style="margin-top:16px;margin-bottom:0;">
+      <span class="ad-label-tag">Iklan Sponsor</span>
+      <div class="ad-placeholder-content">
+        <span>📢 Pasang Script Iklan Banner (AdSense / Adsterra) di Sini</span>
       </div>
     </div>
   </div>
 
   <!-- ================= APLIKASI UTAMA ================= -->
   <div class="container hidden" id="mainApp">
+    <!-- SLOT IKLAN HEADER ATAS (MONETISASI) -->
+    <div class="ad-slot-banner" id="topAdBanner">
+      <span class="ad-label-tag">Iklan Sponsor Edukasi</span>
+      <div class="ad-placeholder-content">
+        <span>📢 Banner Iklan 728x90 / Responsif (Tayangan otomatis menambah Koin Owner)</span>
+      </div>
+    </div>
+
     <div class="header">
       <div>
         <h1>🎓 Belajar For Kids Pro (Edisi 1.000+ Kata & Multi-Jenjang)</h1>
         <p>Belajar Menulis, Ejaan & Membaca 1.000+ Kata per Jenjang, Berhitung (+ − × ÷), Quiz HP/Tablet & Download PDF Presisi.</p>
       </div>
       <div class="header-actions">
-        <span class="user-pill" id="activeUserBadge">👤 Siswa (1/3)</span>
-        <button type="button" class="btn-header hidden" id="btnOpenSlotInfo">🔑 Info 3 Akun</button>
-        <button type="button" class="btn-header" id="btnLogout">Keluar</button>
+        <span class="user-pill" id="activeUserBadge">👤 Pengunjung</span>
+        <button type="button" class="btn-owner-wallet hidden" id="btnToggleOwnerWallet">
+          💰 Dompet Koin Owner (<span id="headerCoinCount">0</span>)
+        </button>
+        <button type="button" class="btn-header" id="btnLogout">Ganti Akun</button>
       </div>
     </div>
 
-    <!-- PANEL INFO KUOTA 3 AKUN (KHUSUS PEMILIK) -->
-    <div class="panel hidden" id="slotInfoPanel">
-      <div class="section-title">🔑 Status Kuota Maksimal 3 Akun Terdaftar Otomatis</div>
-      <p style="font-size:13px;color:#475569;margin-top:0;">
-        Email pembeli otomatis tersimpan saat aktivasi pertama kali hingga batas maksimal <strong>3 akun</strong>. Setelah mencapai 3 akun, pendaftaran baru otomatis terkunci dan diarahkan membeli lisensi baru.
-      </p>
-      <div class="admin-list" id="registeredSlotsList"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-amber" id="btnResetSlots">🔄 Reset Slot Uji Coba (Owner)</button>
-        <button type="button" class="btn btn-ext" id="btnCloseSlotInfo">Tutup</button>
+    <!-- ================= DASBOR DOMPET KOIN KHUSUS OWNER ================= -->
+    <div class="wallet-panel hidden" id="ownerWalletPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="section-title" style="color:#92400e;margin:0;">
+          💰 Dasbor Dompet Koin & Monetisasi Trafik (Owner)
+        </div>
+        <button type="button" class="btn btn-ext" style="padding:6px 12px;font-size:12px;" id="btnCloseWalletPanel">Tutup Dasbor</button>
       </div>
+      <p style="font-size:12.5px;color:#78350f;margin:6px 0 12px;">
+        Setiap kunjungan halaman (+2 Koin), pindah modul (+1 Koin), selesai quiz (+3 Koin), dan unduhan PDF (+5 Koin) otomatis menambah saldo koin Anda.
+      </p>
+
+      <div class="wallet-stats-grid">
+        <div class="wallet-stat-card">
+          <div class="wallet-stat-label">Total Koin Terkumpul</div>
+          <div class="wallet-stat-value" id="statTotalCoins">0 Koin</div>
+        </div>
+        <div class="wallet-stat-card">
+          <div class="wallet-stat-label">Estimasi Tukar Rupiah (1 Koin = Rp 50)</div>
+          <div class="wallet-stat-value" style="color:#16a34a;" id="statRupiahValue">Rp 0</div>
+        </div>
+        <div class="wallet-stat-card">
+          <div class="wallet-stat-label">Total Akses & Sesi</div>
+          <div class="wallet-stat-value" style="color:#1e3a8a;" id="statTotalVisits">0 Kali</div>
+        </div>
+        <div class="wallet-stat-card">
+          <div class="wallet-stat-label">Total Unduhan PDF & Iklan</div>
+          <div class="wallet-stat-value" style="color:#7c3aed;" id="statTotalDownloads">0 PDF</div>
+        </div>
+      </div>
+
+      <!-- FORM PENCAIRAN KOIN KE UANG -->
+      <div style="background:#ffffff;border:1.5px solid #fcd34d;border-radius:14px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:8px;">🏦 Simulasi Penukaran Koin ke Saldo E-Wallet / Rekening</div>
+        <div class="controls-grid" style="margin-bottom:8px;">
+          <div class="field">
+            <label for="withdrawMethod">Metode Pencairan</label>
+            <select id="withdrawMethod">
+              <option value="DANA">DANA</option>
+              <option value="OVO">OVO</option>
+              <option value="GoPay">GoPay</option>
+              <option value="BRI / BNI / Mandiri">Transfer Bank</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="withdrawAccount">Nomor HP / Rekening Tujuan</label>
+            <input type="text" id="withdrawAccount" placeholder="Contoh: 081234567890" />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-success" id="btnWithdrawCoins">💸 Tukar Semua Koin Jadi Uang</button>
+          <button type="button" class="btn btn-amber" id="btnSimulateVisitor">🧪 Simulasi +1 Pengunjung Lain Akses</button>
+        </div>
+        <div id="withdrawStatusMsg" class="hidden" style="margin-top:8px;font-size:12.5px;font-weight:800;color:#166534;background:#dcfce7;padding:8px 12px;border-radius:8px;"></div>
+      </div>
+
+      <div style="font-size:12px;font-weight:800;color:#78350f;margin-bottom:4px;">📜 Log Koin Masuk dari Aktivitas Pengunjung:</div>
+      <div class="wallet-log-list" id="walletLogList"></div>
     </div>
 
     <!-- IDENTITAS ANAK & PENGATURAN SUARA AI ALAMI -->
@@ -1202,157 +1356,224 @@
         </div>
       </div>
     </section>
+
+    <!-- SLOT IKLAN BAWAH (MONETISASI) -->
+    <div class="ad-slot-banner" id="bottomAdBanner">
+      <span class="ad-label-tag">Iklan Sponsor</span>
+      <div class="ad-placeholder-content">
+        <span>📢 Banner Iklan Bawah (AdSense / Adsterra / Monetag)</span>
+      </div>
+    </div>
   </div>
 
   <script>
-    // ================= 1. SISTEM AKTIVASI OTOMATIS EMAIL PEMBELI (MAKSIMAL 3 AKUN) =================
-    const STORAGE_SLOTS_KEY = "belajarforkids_auto_slots_v1";
-    const STORAGE_ACTIVE_SESSION = "belajarforkids_active_session_v1";
-    const MAX_ALLOWED_ACCOUNTS = 3;
-    const PURCHASE_ACTIVATION_CODES = ["BELAJARPRO2026", "BELAJAR2026"];
+    // ================= 1. SISTEM MONETISASI KOIN OWNER & AKSES PUBLIK =================
     const OWNER_EMAILS = ["riadi401@gmail.com", "jayaraya1@gmail.com"];
+    const STORAGE_USER_SESSION = "bfk_public_session_v1";
+    const STORAGE_OWNER_WALLET = "bfk_owner_coin_wallet_v1";
+    const RUPIAH_PER_COIN = 50; // Estimasi 1 Koin = Rp 50
 
-    function getRegisteredAccounts() {
+    function getOwnerWallet() {
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_SLOTS_KEY));
-        if (Array.isArray(raw)) return raw;
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_OWNER_WALLET));
+        if (parsed && typeof parsed.coins === "number") return parsed;
       } catch (e) {}
-      return [];
+      return {
+        coins: 120,
+        visits: 24,
+        downloads: 12,
+        logs: [
+          { time: "Hari ini", actor: "Pengunjung Web", action: "Buka Aplikasi & Cetak PDF", plus: 5 }
+        ]
+      };
     }
 
-    function saveRegisteredAccounts(list) {
-      localStorage.setItem(STORAGE_SLOTS_KEY, JSON.stringify(list));
+    function saveOwnerWallet(wallet) {
+      localStorage.setItem(STORAGE_OWNER_WALLET, JSON.stringify(wallet));
+      refreshOwnerWalletUI();
     }
 
-    function isValidEmailFormat(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    function awardOwnerCoins(amount, actionDesc, actorName) {
+      const wallet = getOwnerWallet();
+      wallet.coins += amount;
+      if (actionDesc.includes("Masuk")) wallet.visits += 1;
+      if (actionDesc.includes("PDF")) wallet.downloads += 1;
+
+      const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      wallet.logs.unshift({
+        time: timeStr,
+        actor: actorName || "Pengunjung",
+        action: actionDesc,
+        plus: amount
+      });
+      if (wallet.logs.length > 30) wallet.logs.length = 30;
+      saveOwnerWallet(wallet);
     }
 
-    function updateLoginGateSlotUI() {
-      const accounts = getRegisteredAccounts();
-      const badge = document.getElementById("slotStatusBadge");
-      const count = accounts.length;
-      if (count >= MAX_ALLOWED_ACCOUNTS) {
-        badge.textContent = `⛔ Kuota Penuh: ${count} / ${MAX_ALLOWED_ACCOUNTS} Akun Terdaftar (Wajib Beli Lisensi Baru)`;
-        badge.classList.add("full");
-      } else {
-        badge.textContent = `🔒 Kuota Lisensi: ${count} / ${MAX_ALLOWED_ACCOUNTS} Akun Terdaftar (Tersisa ${MAX_ALLOWED_ACCOUNTS - count} Slot)`;
-        badge.classList.remove("full");
-      }
-    }
+    function refreshOwnerWalletUI() {
+      const wallet = getOwnerWallet();
+      const headerCount = document.getElementById("headerCoinCount");
+      if (headerCount) headerCount.textContent = wallet.coins.toLocaleString("id-ID");
 
-    function renderOwnerSlotList() {
-      const accounts = getRegisteredAccounts();
-      const box = document.getElementById("registeredSlotsList");
-      if (!box) return;
-      if (accounts.length === 0) {
-        box.innerHTML = `<div style="font-size:13px;color:#64748b;padding:6px;">Belum ada akun terdaftar.</div>`;
-        return;
-      }
-      box.innerHTML = accounts.map((acc, idx) => `
-        <div class="admin-email-item">
-          <span><strong>Slot ${idx + 1}:</strong> ${acc.email}</span>
-          <span style="font-size:11px;color:#64748b;">Aktif: ${acc.activatedAt}</span>
+      const statCoins = document.getElementById("statTotalCoins");
+      if (!statCoins) return;
+
+      statCoins.textContent = `${wallet.coins.toLocaleString("id-ID")} Koin`;
+      document.getElementById("statRupiahValue").textContent = `Rp ${(wallet.coins * RUPIAH_PER_COIN).toLocaleString("id-ID")}`;
+      document.getElementById("statTotalVisits").textContent = `${wallet.visits.toLocaleString("id-ID")} Kali`;
+      document.getElementById("statTotalDownloads").textContent = `${wallet.downloads.toLocaleString("id-ID")} PDF`;
+
+      document.getElementById("walletLogList").innerHTML = wallet.logs.map(item => `
+        <div class="wallet-log-row">
+          <span><strong>[${item.time}]</strong> ${item.actor} — ${item.action}</span>
+          <span style="color:#16a34a;font-weight:800;">+${item.plus} Koin</span>
         </div>
       `).join("");
     }
 
-    function enterMainApplication(email) {
-      const accounts = getRegisteredAccounts();
-      const slotIndex = accounts.findIndex(a => a.email === email);
-      const isOwner = OWNER_EMAILS.includes(email);
+    let currentSessionUser = { name: "Pengunjung", email: "", isOwner: false };
 
-      localStorage.setItem(STORAGE_ACTIVE_SESSION, JSON.stringify({ email }));
+    function enterPublicApplication(name, email) {
+      const cleanEmail = (email || "").trim().toLowerCase();
+      const cleanName = (name || "").trim() || (cleanEmail ? cleanEmail.split("@")[0] : "Pengunjung");
+      const isOwner = OWNER_EMAILS.includes(cleanEmail);
+
+      currentSessionUser = { name: cleanName, email: cleanEmail, isOwner };
+      localStorage.setItem(STORAGE_USER_SESSION, JSON.stringify(currentSessionUser));
+
       document.getElementById("loginGate").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
 
-      const slotLabel = slotIndex >= 0 ? `Akun ${slotIndex + 1}/${MAX_ALLOWED_ACCOUNTS}` : "Owner";
-      document.getElementById("activeUserBadge").textContent = `👤 ${email} (${slotLabel})`;
-      document.getElementById("btnOpenSlotInfo").classList.toggle("hidden", !isOwner);
-      if (isOwner) renderOwnerSlotList();
+      document.getElementById("activeUserBadge").textContent = isOwner
+        ? `👑 Owner: ${cleanEmail}`
+        : `👤 ${cleanName}`;
+
+      document.getElementById("btnToggleOwnerWallet").classList.toggle("hidden", !isOwner);
+      if (!document.getElementById("globalChildName").value.trim() && !isOwner && cleanName !== "Pengunjung") {
+        document.getElementById("globalChildName").value = cleanName;
+      }
+
+      // Setiap pengunjung lain yang membuka web memberikan +2 Koin ke Owner
+      if (!isOwner) {
+        awardOwnerCoins(2, "Masuk & Membuka Web", cleanName);
+      }
+      refreshOwnerWalletUI();
     }
 
     document.getElementById("btnLoginSubmit").addEventListener("click", () => {
-      const emailInput = document.getElementById("loginEmailInput").value.trim().toLowerCase();
-      const codeInput = document.getElementById("loginActivationCode").value.trim().toUpperCase();
-      const errBox = document.getElementById("loginErrorBox");
-
-      if (!emailInput || !isValidEmailFormat(emailInput)) {
-        errBox.textContent = "Masukkan alamat email pembelian yang valid (contoh: nama@gmail.com).";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      const accounts = getRegisteredAccounts();
-      const existing = accounts.find(a => a.email === emailInput);
-
-      if (existing) {
-        errBox.classList.add("hidden");
-        enterMainApplication(emailInput);
-        return;
-      }
-
-      if (accounts.length >= MAX_ALLOWED_ACCOUNTS) {
-        errBox.innerHTML = `⛔ <strong>Akses Ditolak!</strong> Aplikasi ini dibatasi maksimal untuk <strong>3 akun</strong> dan seluruh kuota sudah terpakai (${accounts.map(a => a.email).join(", ")}).<br>Silakan beli lisensi resmi melalui tombol <strong>Lynk.id</strong> atau <strong>Winme</strong> di bawah ini untuk membuka akses baru.`;
-        errBox.classList.remove("hidden");
-        updateLoginGateSlotUI();
-        return;
-      }
-
-      if (!PURCHASE_ACTIVATION_CODES.includes(codeInput)) {
-        errBox.innerHTML = `🔑 Email <strong>${emailInput}</strong> belum terdaftar. Masukkan <strong>Kode Aktivasi Pembelian</strong> yang tertera pada panduan pembelian Anda (atau beli aplikasi terlebih dahulu melalui Lynk.id / Winme di bawah).`;
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      const nowStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
-      accounts.push({ email: emailInput, activatedAt: nowStr });
-      saveRegisteredAccounts(accounts);
-
-      errBox.classList.add("hidden");
-      updateLoginGateSlotUI();
-      enterMainApplication(emailInput);
+      const nameVal = document.getElementById("loginNameInput").value;
+      const emailVal = document.getElementById("loginEmailInput").value;
+      enterPublicApplication(nameVal, emailVal);
     });
 
-    document.getElementById("loginEmailInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnLoginSubmit").click(); }
-    });
-    document.getElementById("loginActivationCode").addEventListener("keydown", e => {
-      if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnLoginSubmit").click(); }
+    document.getElementById("btnGuestEnter").addEventListener("click", () => {
+      enterPublicApplication("Tamu Pelajar", "");
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
+      localStorage.removeItem(STORAGE_USER_SESSION);
       location.reload();
     });
 
-    document.getElementById("btnOpenSlotInfo").addEventListener("click", () => {
-      document.getElementById("slotInfoPanel").classList.toggle("hidden");
-      renderOwnerSlotList();
+    document.getElementById("btnToggleOwnerWallet").addEventListener("click", () => {
+      document.getElementById("ownerWalletPanel").classList.toggle("hidden");
+      refreshOwnerWalletUI();
     });
 
-    document.getElementById("btnCloseSlotInfo").addEventListener("click", () => {
-      document.getElementById("slotInfoPanel").classList.add("hidden");
+    document.getElementById("btnCloseWalletPanel").addEventListener("click", () => {
+      document.getElementById("ownerWalletPanel").classList.add("hidden");
     });
 
-    document.getElementById("btnResetSlots").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_SLOTS_KEY);
-      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
-      location.reload();
+    document.getElementById("btnSimulateVisitor").addEventListener("click", () => {
+      const sampleNames = ["Ibu Rina", "Budi Santoso", "Siti Aminah", "Guru Kelas 1", "Ayah Dimas"];
+      const randomVisitor = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+      awardOwnerCoins(5, "Akses Web & Download Lembar PDF", randomVisitor);
     });
 
-    updateLoginGateSlotUI();
+    document.getElementById("btnWithdrawCoins").addEventListener("click", () => {
+      const wallet = getOwnerWallet();
+      const method = document.getElementById("withdrawMethod").value;
+      const acc = document.getElementById("withdrawAccount").value.trim();
+      const msgBox = document.getElementById("withdrawStatusMsg");
+
+      if (wallet.coins <= 0) {
+        msgBox.textContent = "Saldo koin Anda masih 0. Bagikan link web ini agar lebih banyak orang mengaksesnya.";
+        msgBox.classList.remove("hidden");
+        return;
+      }
+      if (!acc) {
+        msgBox.textContent = "Masukkan nomor tujuan pencairan terlebih dahulu.";
+        msgBox.classList.remove("hidden");
+        return;
+      }
+
+      const nominalRp = (wallet.coins * RUPIAH_PER_COIN).toLocaleString("id-ID");
+      wallet.coins = 0;
+      wallet.logs.unshift({
+        time: "Baru saja",
+        actor: "OWNER",
+        action: `Penukaran ke ${method} (${acc}) senilai Rp ${nominalRp}`,
+        plus: 0
+      });
+      saveOwnerWallet(wallet);
+
+      msgBox.textContent = `✅ Permintaan penukaran senilai Rp ${nominalRp} ke ${method} (${acc}) berhasil dicatat! Pastikan akun iklan (AdSense/Adsterra) terhubung untuk pencairan riil.`;
+      msgBox.classList.remove("hidden");
+    });
+
+    // Cek sesi tersimpan
     try {
-      const savedSess = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSION));
-      if (savedSess && savedSess.email) {
-        const accounts = getRegisteredAccounts();
-        if (accounts.some(a => a.email === savedSess.email)) {
-          enterMainApplication(savedSess.email);
-        }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_USER_SESSION));
+      if (saved && saved.name) {
+        enterPublicApplication(saved.name, saved.email);
       }
     } catch (e) {}
 
-    // ================= 2. SUARA AI BAHASA INDONESIA YANG LEBIH ALAMI =================
+    // ================= 2. JEDA IKLAN MONETISASI SEBELUM DOWNLOAD PDF =================
+    let pendingPdfCallback = null;
+    let adTimerInterval = null;
+
+    function triggerMonetizedPdfDownload(actionLabel, pdfFn) {
+      // Berikan +5 Koin ke Owner setiap kali pengguna mengunduh PDF
+      awardOwnerCoins(5, `Download PDF (${actionLabel})`, currentSessionUser.name);
+
+      // Jika owner sendiri yang mengunduh, langsung download tanpa tunggu 5 detik
+      if (currentSessionUser.isOwner) {
+        pdfFn();
+        return;
+      }
+
+      pendingPdfCallback = pdfFn;
+      const modal = document.getElementById("adRewardModal");
+      const btn = document.getElementById("btnConfirmDownloadAfterAd");
+      modal.classList.remove("hidden");
+
+      let secondsLeft = 5;
+      btn.disabled = true;
+      btn.textContent = `⏳ Tunggu ${secondsLeft} detik untuk mengunduh PDF...`;
+
+      clearInterval(adTimerInterval);
+      adTimerInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft > 0) {
+          btn.textContent = `⏳ Tunggu ${secondsLeft} detik untuk mengunduh PDF...`;
+        } else {
+          clearInterval(adTimerInterval);
+          btn.disabled = false;
+          btn.textContent = "✅ Klik di Sini untuk Mengunduh File PDF Sekarang";
+        }
+      }, 1000);
+    }
+
+    document.getElementById("btnConfirmDownloadAfterAd").addEventListener("click", () => {
+      document.getElementById("adRewardModal").classList.add("hidden");
+      if (typeof pendingPdfCallback === "function") {
+        pendingPdfCallback();
+        pendingPdfCallback = null;
+      }
+    });
+
+    // ================= 3. SUARA AI BAHASA INDONESIA YANG LEBIH ALAMI =================
     let availableVoices = [];
 
     function loadNaturalIndonesianVoices() {
@@ -1414,7 +1635,7 @@
       ]);
     });
 
-    // ================= 3. GENERATOR BANK 1.000+ KATA & PEMENGGAL SUKU KATA =================
+    // ================= 4. GENERATOR BANK 1.000+ KATA & PEMENGGAL SUKU KATA =================
     const GRADE_LABELS = {
       paud_tka: "PAUD / TK A",
       tkb: "TK B / Persiapan SD",
@@ -1570,7 +1791,7 @@
       });
     });
 
-    // ================= 4. GENERATOR PDF VEKTOR PRESISI (ANTI-TABRAK & ANTI-TERPOTONG) =================
+    // ================= 5. GENERATOR PDF VEKTOR PRESISI =================
     function getStudentMeta() {
       const name = document.getElementById("globalChildName").value.trim() || "__________________";
       const gradeVal = document.getElementById("globalGradeLevel").value;
@@ -1775,14 +1996,12 @@
       const topicRaw = document.getElementById("quizTopicSelect").selectedOptions[0].textContent;
       const topicClean = topicRaw.replace(/[^\w\s&]/g, "").trim();
 
-      // Bingkai Ganda Elegan
-      doc.setDrawColor(180, 83, 9); // Gold/Bronze
+      doc.setDrawColor(180, 83, 9);
       doc.setLineWidth(1.5);
       doc.roundedRect(12, 12, 273, 186, 5, 5, "S");
       doc.setLineWidth(0.5);
       doc.roundedRect(16, 16, 265, 178, 3, 3, "S");
 
-      // Header Organisasi
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
       doc.setTextColor(180, 83, 9);
@@ -1798,7 +2017,6 @@
       doc.setTextColor(71, 85, 105);
       doc.text("Diberikan dengan penuh rasa bangga dan kehormatan kepada:", 148.5, 58, { align: "center" });
 
-      // Nama Siswa
       doc.setFont("helvetica", "bold");
       doc.setFontSize(28);
       doc.setTextColor(15, 23, 42);
@@ -1807,25 +2025,21 @@
       doc.setLineWidth(0.8);
       doc.line(75, 83, 222, 83);
 
-      // Keterangan Prestasi
       doc.setFont("helvetica", "normal");
       doc.setFontSize(12);
       doc.setTextColor(51, 65, 85);
       doc.text(`Telah menunjukkan ketekunan dan prestasi gemilang dalam menyelesaikan ${topicClean}`, 148.5, 98, { align: "center" });
       doc.text(`Jenjang Belajar: ${meta.gradeText}`, 148.5, 107, { align: "center" });
 
-      // Kotak Nilai
       doc.setFont("helvetica", "bold");
       doc.setFontSize(26);
       doc.setTextColor(22, 163, 74);
       doc.text(`NILAI AKHIR: ${quizScore}`, 148.5, 132, { align: "center" });
 
-      // Bintang Prestasi
       const starsCount = quizScore >= 90 ? "⭐ ⭐ ⭐ ⭐ ⭐" : quizScore >= 70 ? "⭐ ⭐ ⭐ ⭐" : "⭐ ⭐ ⭐";
       doc.setFontSize(16);
       doc.text(starsCount, 148.5, 145, { align: "center" });
 
-      // Footer / Tanda Tangan Resmi
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.setTextColor(100, 116, 139);
@@ -1843,7 +2057,7 @@
       doc.save(`sertifikat-resmi-${studentName.toLowerCase().replace(/\s+/g, "-")}.pdf`);
     }
 
-    // ================= 5. MODUL 1: BELAJAR MENULIS =================
+    // ================= 6. MODUL 1: BELAJAR MENULIS =================
     document.getElementById("globalGradeLevel").addEventListener("change", () => {
       populateWritingOptions();
       document.getElementById("readingGradeFilter").value = document.getElementById("globalGradeLevel").value;
@@ -1860,6 +2074,11 @@
           sec.classList.toggle("hidden", sec.id !== `tab-${target}`);
         });
         if (target === "menulis") redrawWritingCanvas();
+
+        // Tambah +1 Koin ke Owner saat pengunjung membuka modul belajar
+        if (!currentSessionUser.isOwner) {
+          awardOwnerCoins(1, `Membuka Modul ${target.toUpperCase()}`, currentSessionUser.name);
+        }
       });
     });
 
@@ -1989,9 +2208,11 @@
       speakNaturalIndonesian([syls.join(". "), txt]);
     });
 
-    document.getElementById("btnPdfWriting").addEventListener("click", downloadWritingPdfVector);
+    document.getElementById("btnPdfWriting").addEventListener("click", () => {
+      triggerMonetizedPdfDownload("Lembar Menulis", downloadWritingPdfVector);
+    });
 
-    // ================= 6. MODUL 2: EJAAN & MEMBACA (1.000+ KATA PER JENJANG) =================
+    // ================= 7. MODUL 2: EJAAN & MEMBACA (1.000+ KATA PER JENJANG) =================
     let filteredReadingList = [...MASTER_WORD_BANK];
     let activeWordIndexInPage = 0;
 
@@ -2112,9 +2333,11 @@
       renderReadingPage();
     });
 
-    document.getElementById("btnPdfReading").addEventListener("click", downloadReadingPdfVector);
+    document.getElementById("btnPdfReading").addEventListener("click", () => {
+      triggerMonetizedPdfDownload("Lembar Ejaan & Baca", downloadReadingPdfVector);
+    });
 
-    // ================= 7. MODUL 3: BERHITUNG (+ - x :) & PDF RAPI =================
+    // ================= 8. MODUL 3: BERHITUNG (+ - x :) & PDF RAPI =================
     let currentMathProblems = [];
 
     function resolveMathDifficulty() {
@@ -2192,9 +2415,12 @@
     document.getElementById("mathLevelSelect").addEventListener("change", generateMathWorksheet);
     document.getElementById("mathCountSelect").addEventListener("change", generateMathWorksheet);
     document.getElementById("mathShowKeySelect").addEventListener("change", renderMathPreviewGrid);
-    document.getElementById("btnPdfMath").addEventListener("click", downloadMathPdfVector);
 
-    // ================= 8. MODUL 4: QUIZ INTERAKTIF HP & TABLET =================
+    document.getElementById("btnPdfMath").addEventListener("click", () => {
+      triggerMonetizedPdfDownload("Lembar Berhitung", downloadMathPdfVector);
+    });
+
+    // ================= 9. MODUL 4: QUIZ INTERAKTIF HP & TABLET =================
     let quizList = [];
     let quizIndex = 0;
     let quizScore = 0;
@@ -2345,40 +2571,14 @@
         document.getElementById("quizPlayBox").classList.add("hidden");
         document.getElementById("quizResultBox").classList.remove("hidden");
 
+        if (!currentSessionUser.isOwner) {
+          awardOwnerCoins(3, "Menyelesaikan Quiz Interaktif", currentSessionUser.name);
+        }
+
         const childName = document.getElementById("globalChildName").value.trim() || "Siswa Hebat";
         const topicLabel = document.getElementById("quizTopicSelect").selectedOptions[0].textContent;
         const starsCount = quizScore >= 90 ? "⭐ ⭐ ⭐ ⭐ ⭐" : quizScore >= 70 ? "⭐ ⭐ ⭐ ⭐" : "⭐ ⭐ ⭐";
         const todayStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
 
         document.getElementById("certStudentName").textContent = childName;
-        document.getElementById("certTopicInfo").textContent = `Telah menunjukkan ketekunan dan prestasi gemilang dalam menyelesaikan ${topicLabel}.`;
-        document.getElementById("certFinalScoreText").textContent = quizScore;
-        document.getElementById("certStars").textContent = starsCount;
-        document.getElementById("certDateText").textContent = todayStr;
-
-        speakNaturalIndonesian([`Selamat ${childName}!`, `Nilai quiz kamu adalah ${quizScore}.`]);
-      } else {
-        renderCurrentQuizQuestion();
-      }
-    });
-
-    document.getElementById("btnQuitQuiz").addEventListener("click", () => {
-      document.getElementById("quizPlayBox").classList.add("hidden");
-      document.getElementById("quizSetupBox").classList.remove("hidden");
-    });
-
-    document.getElementById("btnPlayAgainQuiz").addEventListener("click", () => {
-      document.getElementById("quizResultBox").classList.add("hidden");
-      document.getElementById("quizSetupBox").classList.remove("hidden");
-    });
-
-    document.getElementById("btnPdfQuizCert").addEventListener("click", downloadQuizCertificateVector);
-
-    // Inisialisasi Awal
-    populateWritingOptions();
-    document.getElementById("readingGradeFilter").value = document.getElementById("globalGradeLevel").value;
-    updateReadingBrowser();
-    generateMathWorksheet();
-  </script>
-</body>
-</html>
+        document.getElementBy

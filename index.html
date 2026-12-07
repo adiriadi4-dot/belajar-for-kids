@@ -7,13 +7,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- =====================================================================
-       AREA SKRIP IKLAN MONETAG / ADSTERRA (TEMPEL KODE IKLAN ANDA DI BAWAH)
-       Setiap pengunjung yang membuka web ini akan menghasilkan impresi/klik
-       yang langsung menjadi saldo uang di dashboard Monetag / Adsterra Anda.
-       ===================================================================== -->
-  <!-- Contoh: <script src="//thubanoa.com/1?z=XXXXXXX" async></script> -->
-
   <style>
     :root {
       --bg: #f0f9ff;
@@ -221,6 +214,20 @@
       gap: 8px;
       font-size: 12.5px;
       color: #1e3a8a;
+    }
+
+    .btn-bonus-link {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
     }
 
     .controls-grid {
@@ -756,9 +763,9 @@
 
     <!-- PANEL RAHASIA PEMILIK WEB (DASHBOARD KOIN & MONETISASI TRAFIK) -->
     <div class="panel hidden" id="ownerDashboardPanel">
-      <div class="section-title">👑 Dashboard Koin & Pendapatan Trafik Pemilik Web</div>
+      <div class="section-title">👑 Dashboard Koin & Monetag Direct Link Pemilik Web</div>
       <p style="font-size:13px;color:#475569;margin-top:0;">
-        Setiap kali orang lain membuka aplikasi ini (+10 Koin), mendengarkan suara (+2 Koin), mencetak PDF (+5 Koin), atau menyelesaikan Quiz (+15 Koin), saldo koin Anda bertambah otomatis.
+        Direct Link Monetag Anda (<strong>https://uplcm.com/4/12443458</strong>) sudah aktif tertanam di tombol unduh PDF, bonus materi, dan interaksi belajar. Saldo dolar ($) akan otomatis bertambah di dashboard Monetag Anda.
       </p>
 
       <div class="owner-stats-grid">
@@ -775,8 +782,8 @@
           <div class="stat-val" id="statTotalVisits">0</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">⚡ Aktivitas Belajar</div>
-          <div class="stat-val" id="statTotalActions">0</div>
+          <div class="stat-label">⚡ Klik Direct Link Monetag</div>
+          <div class="stat-val" id="statTotalAdTriggers">0</div>
         </div>
       </div>
 
@@ -786,8 +793,8 @@
           <input type="text" id="ownerDANAInput" placeholder="Contoh: DANA 0812XXXXXXXX" />
         </div>
         <div class="field">
-          <label for="ownerWebhookInput">Webhook / Supabase Endpoint (Opsional untuk Sync Lintas HP)</label>
-          <input type="text" id="ownerWebhookInput" placeholder="https://xyz.supabase.co/rest/v1/..." />
+          <label for="ownerDirectLinkInput">Direct Link Monetag Aktif</label>
+          <input type="text" id="ownerDirectLinkInput" value="https://uplcm.com/4/12443458" />
         </div>
       </div>
 
@@ -801,10 +808,15 @@
       </div>
     </div>
 
-    <!-- BANNER DUKUNGAN / SLOT IKLAN PUBLIK -->
+    <!-- BANNER DUKUNGAN & TOMBOL DIRECT LINK MONETAG -->
     <div class="ad-banner-slot" id="publicSponsorBanner">
-      <span>✨ <strong>Aplikasi Belajar Gratis!</strong> Setiap klik & latihan Anda mendukung pengembangan edukasi anak (+Koin Aktif).</span>
-      <span style="font-weight:800;color:#16a34a;" id="liveRewardToast">🟢 Sesi Aktif</span>
+      <span>✨ <strong>Aplikasi Belajar Gratis!</strong> Dukung kami dengan klik bonus materi di samping:</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="https://uplcm.com/4/12443458" target="_blank" rel="noopener noreferrer" class="btn-bonus-link" id="btnPublicDirectLink">
+          🎁 Buka Bonus Materi Gratis
+        </a>
+        <span style="font-weight:800;color:#16a34a;" id="liveRewardToast">🟢 Sesi Aktif</span>
+      </div>
     </div>
 
     <!-- IDENTITAS ANAK & PENGATURAN SUARA AI ALAMI -->
@@ -1145,17 +1157,21 @@
   </div>
 
   <script>
-    // ================= 1. SISTEM KOIN & MONETISASI TRAFIK PEMILIK WEB =================
-    const COIN_STORAGE_KEY = "belajarforkids_owner_coins_v1";
-    const OWNER_PIN = "2026"; // Ubah PIN rahasia pemilik di sini jika diperlukan
-    const RUPIAH_PER_COIN = 10; // Nilai konversi 1 Koin = Rp 10
+    // ================= 1. SISTEM KOIN & DIRECT LINK MONETAG PEMILIK WEB =================
+    const COIN_STORAGE_KEY = "belajarforkids_owner_coins_v2";
+    const OWNER_PIN = "2026";
+    const RUPIAH_PER_COIN = 10;
+    const DEFAULT_MONETAG_DIRECT_LINK = "https://uplcm.com/4/12443458";
+
+    let lastAdTriggerTimestamp = 0;
+    const AD_COOLDOWN_MS = 45000; // Jeda aman 45 detik agar nyaman digunakan & aman dari spam
 
     let coinState = {
       coins: 0,
       visits: 0,
-      actions: 0,
+      adTriggers: 0,
       danaAccount: "",
-      webhookUrl: "",
+      directLink: DEFAULT_MONETAG_DIRECT_LINK,
       logs: []
     };
 
@@ -1166,6 +1182,9 @@
           coinState = { ...coinState, ...saved };
         }
       } catch (e) {}
+      if (!coinState.directLink) {
+        coinState.directLink = DEFAULT_MONETAG_DIRECT_LINK;
+      }
     }
 
     function saveCoinState() {
@@ -1179,7 +1198,10 @@
       document.getElementById("statTotalCoins").textContent = coinState.coins.toLocaleString("id-ID");
       document.getElementById("statEstRupiah").textContent = `Rp ${rp.toLocaleString("id-ID")}`;
       document.getElementById("statTotalVisits").textContent = coinState.visits.toLocaleString("id-ID");
-      document.getElementById("statTotalActions").textContent = coinState.actions.toLocaleString("id-ID");
+      document.getElementById("statTotalAdTriggers").textContent = coinState.adTriggers.toLocaleString("id-ID");
+
+      const publicBtn = document.getElementById("btnPublicDirectLink");
+      if (publicBtn) publicBtn.href = coinState.directLink;
 
       const logBox = document.getElementById("coinHistoryLog");
       if (logBox) {
@@ -1196,12 +1218,24 @@
       }
     }
 
-    async function awardOwnerCoins(amount, reason, isVisit = false) {
+    function triggerMonetagDirectLink(forceOpen = false) {
+      const now = Date.now();
+      if (!forceOpen && (now - lastAdTriggerTimestamp < AD_COOLDOWN_MS)) {
+        return;
+      }
+      lastAdTriggerTimestamp = now;
+      coinState.adTriggers += 1;
+      saveCoinState();
+
+      if (coinState.directLink && coinState.directLink.startsWith("http")) {
+        window.open(coinState.directLink, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function awardOwnerCoins(amount, reason, isVisit = false) {
       coinState.coins += amount;
       if (isVisit) {
         coinState.visits += 1;
-      } else {
-        coinState.actions += 1;
       }
 
       const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -1217,30 +1251,18 @@
           toast.textContent = "🟢 Sesi Aktif";
         }, 2500);
       }
-
-      // Jika Anda mengisi Webhook / Supabase URL di Panel Pemilik, data koin dikirim secara real-time
-      if (coinState.webhookUrl && coinState.webhookUrl.startsWith("http")) {
-        try {
-          fetch(coinState.webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              event: isVisit ? "page_visit" : "user_action",
-              coins_earned: amount,
-              total_coins: coinState.coins,
-              reason: reason,
-              timestamp: new Date().toISOString()
-            })
-          }).catch(() => {});
-        } catch (e) {}
-      }
     }
 
     // Inisialisasi Koin saat halaman dibuka oleh pengunjung
     loadCoinState();
     document.getElementById("ownerDANAInput").value = coinState.danaAccount || "";
-    document.getElementById("ownerWebhookInput").value = coinState.webhookUrl || "";
+    document.getElementById("ownerDirectLinkInput").value = coinState.directLink || DEFAULT_MONETAG_DIRECT_LINK;
     awardOwnerCoins(10, "Pengunjung Membuka Aplikasi Web", true);
+
+    document.getElementById("btnPublicDirectLink").addEventListener("click", () => {
+      coinState.adTriggers += 1;
+      awardOwnerCoins(10, "Klik Tombol Bonus Materi (Monetag)");
+    });
 
     // Event Tombol Panel Pemilik
     document.getElementById("btnOpenOwnerPanel").addEventListener("click", () => {
@@ -1264,26 +1286,23 @@
 
     document.getElementById("btnSaveOwnerSettings").addEventListener("click", () => {
       coinState.danaAccount = document.getElementById("ownerDANAInput").value.trim();
-      coinState.webhookUrl = document.getElementById("ownerWebhookInput").value.trim();
+      const newLink = document.getElementById("ownerDirectLinkInput").value.trim();
+      if (newLink) coinState.directLink = newLink;
       saveCoinState();
-      alert("Pengaturan akun DANA & Webhook pemilik berhasil disimpan!");
+      alert("Pengaturan akun DANA & Direct Link Monetag berhasil disimpan!");
     });
 
     document.getElementById("btnSimulateRedeem").addEventListener("click", () => {
       const rp = coinState.coins * RUPIAH_PER_COIN;
-      if (coinState.coins < 100) {
-        alert(`Minimal penarikan adalah 100 Koin (Rp 1.000). Koin Anda saat ini: ${coinState.coins} Koin.`);
-        return;
-      }
       const target = coinState.danaAccount || "Rekening/DANA belum diisi";
-      alert(`Permintaan Pencairan Berhasil Dicatat!\n\nJumlah Koin: ${coinState.coins} Koin\nNominal Uang: Rp ${rp.toLocaleString("id-ID")}\nTujuan Pencairan: ${target}\n\nCatatan: Pastikan kode iklan Monetag/Adsterra sudah terpasang di bagian <head> agar saldo riil terus masuk ke akun Ad Network Anda.`);
+      alert(`Ringkasan Pendapatan & Pencairan:\n\nTotal Koin Internal: ${coinState.coins} Koin (Estimasi Rp ${rp.toLocaleString("id-ID")})\nKlik Direct Link Monetag: ${coinState.adTriggers} kali\nTujuan DANA/Bank: ${target}\n\nUntuk menarik saldo dolar ($) riil dari klik pengunjung, silakan login ke akun Monetag Anda -> menu Payments.`);
     });
 
     document.getElementById("btnResetCoins").addEventListener("click", () => {
       if (confirm("Yakin ingin mereset hitungan koin menjadi 0?")) {
         coinState.coins = 0;
         coinState.visits = 0;
-        coinState.actions = 0;
+        coinState.adTriggers = 0;
         coinState.logs = [];
         saveCoinState();
       }
@@ -1508,7 +1527,7 @@
       });
     });
 
-    // ================= 4. GENERATOR PDF VEKTOR PRESISI (ANTI-TABRAK & ANTI-TERPOTONG) =================
+    // ================= 4. GENERATOR PDF VEKTOR PRESISI + PEMICU DIRECT LINK =================
     function getStudentMeta() {
       const name = document.getElementById("globalChildName").value.trim() || "__________________";
       const gradeVal = document.getElementById("globalGradeLevel").value;
@@ -1555,6 +1574,7 @@
     }
 
     function downloadWritingPdfVector() {
+      triggerMonetagDirectLink(true);
       const text = getCurrentWritingText();
       const doc = createPrecisionA4Doc(
         "LEMBAR LATIHAN MENULIS",
@@ -1595,6 +1615,7 @@
     }
 
     function downloadReadingPdfVector() {
+      triggerMonetagDirectLink(true);
       const pageSize = 20;
       const pageIdx = parseInt(document.getElementById("readingPageSelect").value || "0", 10);
       const slice = filteredReadingList.slice(pageIdx * pageSize, (pageIdx + 1) * pageSize).slice(0, 14);
@@ -1644,6 +1665,7 @@
     }
 
     function downloadMathPdfVector() {
+      triggerMonetagDirectLink(true);
       const op = document.getElementById("mathOpSelect").value;
       const cleanTitleMap = {
         add: "LEMBAR LATIHAN PENJUMLAHAN",
@@ -1709,6 +1731,7 @@
     }
 
     function downloadQuizCertificateVector() {
+      triggerMonetagDirectLink(true);
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       const meta = getStudentMeta();
@@ -2270,6 +2293,7 @@
     }
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
+      triggerMonetagDirectLink(false);
       const topic = document.getElementById("quizTopicSelect").value;
       const total = parseInt(document.getElementById("quizTotalSelect").value, 10);
 

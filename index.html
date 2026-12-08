@@ -1,202 +1,483 @@
-<script>
-(function () {
-  const STORAGE_KEY = "belajar_for_kids_monetag_sync_v1";
-  const DEFAULT_DIRECT_LINK = "https://uplcm.com/4/12443458";
-  const DEFAULT_DANA = "081937143398";
-  const COIN_PER_CLICK = 10;
-  const RUPIAH_PER_COIN = 10;
-  const COOLDOWN_MS = 45000;
-
-  const defaultState = {
-    coins: 0,
-    visits: 0,
-    directClicks: 0,
-    danaNumber: DEFAULT_DANA,
-    directLink: DEFAULT_DIRECT_LINK,
-    lastRewardAt: 0,
-    logs: []
-  };
-
-  function safeStorageGet(store, key) {
-    try {
-      return store.getItem(key);
-    } catch (_) {
-      return null;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar For Kids Pro — Dashboard Koin & Monetag Direct Link</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
-  }
 
-  function safeStorageSet(store, key, value) {
-    try {
-      store.setItem(key, value);
-    } catch (_) {}
-  }
-
-  function formatTimeNow() {
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${pad(now.getHours())}.${pad(now.getMinutes())}.${pad(now.getSeconds())}`;
-  }
-
-  function formatRupiah(amount) {
-    return "Rp " + Number(amount || 0).toLocaleString("id-ID");
-  }
-
-  function loadState() {
-    try {
-      const raw = safeStorageGet(localStorage, STORAGE_KEY);
-      if (!raw) return Object.assign({}, defaultState, { logs: [] });
-      const parsed = JSON.parse(raw);
-      return Object.assign({}, defaultState, parsed, {
-        directLink:
-          parsed && typeof parsed.directLink === "string" && parsed.directLink.trim()
-            ? parsed.directLink.trim()
-            : DEFAULT_DIRECT_LINK,
-        danaNumber:
-          parsed && typeof parsed.danaNumber === "string" && parsed.danaNumber.trim()
-            ? parsed.danaNumber.trim()
-            : DEFAULT_DANA,
-        logs: parsed && Array.isArray(parsed.logs) ? parsed.logs.slice(0, 50) : []
-      });
-    } catch (_) {
-      return Object.assign({}, defaultState, { logs: [] });
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 45%, #e0e7ff 100%);
+      color: #0f172a;
+      padding: 20px 14px 48px;
     }
-  }
 
-  let state = loadState();
-
-  function saveState() {
-    safeStorageSet(localStorage, STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function addLog(text) {
-    state.logs.unshift({ text: String(text), time: formatTimeNow() });
-    if (state.logs.length > 50) {
-      state.logs = state.logs.slice(0, 50);
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
     }
-  }
 
-  if (!safeStorageGet(sessionStorage, "bfk_session_counted")) {
-    safeStorageSet(sessionStorage, "bfk_session_counted", "1");
-    state.visits = Number(state.visits || 0) + 1;
-    addLog("Kunjungan Aplikasi Web Tercatat (Tanpa Koin Otomatis)");
-    saveState();
-  }
+    .top-banner {
+      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 55%, #6366f1 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.18);
+      margin-bottom: 18px;
+    }
 
-  window.triggerMonetagDirectLink = function (labelAksi) {
-    try {
-      const actionLabel = labelAksi || "Interaksi Direct Link";
-      const targetUrl = state.directLink || DEFAULT_DIRECT_LINK;
-      const now = Date.now();
-      const elapsed = now - Number(state.lastRewardAt || 0);
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-      state.directClicks = Number(state.directClicks || 0) + 1;
+    .brand-sub {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
 
-      if (elapsed >= COOLDOWN_MS) {
-        state.coins = Number(state.coins || 0) + COIN_PER_CLICK;
-        state.lastRewardAt = now;
-        addLog(`+${COIN_PER_CLICK} Koin — Klik Direct Link (${actionLabel})`);
-      } else {
-        const sisaDetik = Math.max(1, Math.ceil((COOLDOWN_MS - elapsed) / 1000));
-        addLog(`Klik Direct Link (${actionLabel}) — Jeda koin aktif (${sisaDetik}d)`);
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coin-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #fcd34d;
+    }
+
+    .btn-panel {
+      background: #ffffff;
+      color: #1e293b;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-panel:hover {
+      background: #f8fafc;
+    }
+
+    .owner-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .owner-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .owner-header p {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
+    }
 
-      saveState();
-      window.renderOwnerDashboard();
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    } catch (_) {}
-  };
+    .stat-box {
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
 
-  document.addEventListener("click", function (event) {
-    try {
-      if (!event || !event.target || typeof event.target.closest !== "function") return;
-      const triggerEl = event.target.closest("[data-monetag-action]");
-      if (!triggerEl) return;
-      event.preventDefault();
-      const actionName = triggerEl.getAttribute("data-monetag-action") || "Tombol Aksi";
-      window.triggerMonetagDirectLink(actionName);
-    } catch (_) {}
-  });
+    .stat-box.coins {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
 
-  window.renderOwnerDashboard = function () {
-    try {
-      const estRupiah = Number(state.coins || 0) * RUPIAH_PER_COIN;
+    .stat-box.rupiah {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
 
-      const elCoins = document.getElementById("ownerCoinsValue");
-      const elHeaderCoins = document.getElementById("headerOwnerCoins");
-      const elRupiah = document.getElementById("ownerEstRupiah");
-      const elVisits = document.getElementById("ownerTotalVisits");
-      const elClicks = document.getElementById("ownerDirectClicks");
-      const elDanaInput = document.getElementById("ownerDanaInput");
-      const elLinkInput = document.getElementById("ownerDirectLinkInput");
-      const elLogList = document.getElementById("ownerActivityLogs");
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 6px;
+    }
 
-      if (elCoins) elCoins.textContent = String(state.coins);
-      if (elHeaderCoins) elHeaderCoins.textContent = `Koin Pemilik: ${state.coins}`;
-      if (elRupiah) elRupiah.textContent = formatRupiah(estRupiah);
-      if (elVisits) elVisits.textContent = String(state.visits);
-      if (elClicks) elClicks.textContent = String(state.directClicks);
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
 
-      if (elDanaInput && document.activeElement !== elDanaInput) {
-        elDanaInput.value = state.danaNumber;
+    .stat-box.coins .stat-value {
+      color: #d97706;
+    }
+
+    .stat-box.rupiah .stat-value {
+      color: #059669;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
       }
-      if (elLinkInput && document.activeElement !== elLinkInput) {
-        elLinkInput.value = state.directLink;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .log-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .log-time {
+      color: #64748b;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-save {
+      background: #16a34a;
+    }
+
+    .btn-withdraw {
+      background: #4f46e5;
+    }
+
+    .btn-reset {
+      background: #ea580c;
+    }
+
+    .btn-close {
+      background: #64748b;
+    }
+
+    .btn-link {
+      background: #0284c7;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #047857;
+      min-height: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <div>
+        <div class="brand-title">Belajar For Kids Pro</div>
+        <div class="brand-sub">Belajar Menulis, Ejaan &amp; Membaca 1.000+ Kata, Berhitung (+ - × ÷), Quiz HP/Tablet &amp; Download PDF Presisi.</div>
+      </div>
+      <div class="top-actions">
+        <span class="coin-pill" id="headerCoinBadge">Koin Pemilik: 0</span>
+        <button type="button" class="btn-panel" id="togglePanelBtn" onclick="toggleOwnerPanel()">Panel Pemilik</button>
+      </div>
+    </div>
+
+    <div class="owner-card" id="ownerPanelCard">
+      <div class="owner-header">
+        <h2>Dashboard Koin &amp; Monetag Direct Link Pemilik Web</h2>
+        <p>
+          Direct Link Monetag Anda (<strong id="directLinkText">https://uplcm.com/4/12443458</strong>) sudah aktif tertanam di tombol unduh PDF, bonus materi, dan interaksi belajar. Saldo dolar ($) akan otomatis bertambah di dashboard Monetag Anda.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box coins">
+          <div class="stat-label">Total Koin Terkumpul</div>
+          <div class="stat-value" id="totalCoinsDisplay">0</div>
+        </div>
+        <div class="stat-box rupiah">
+          <div class="stat-label">Estimasi Tukar Rupiah (1 Koin = Rp 10)</div>
+          <div class="stat-value" id="estRupiahDisplay">Rp 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Akses / Kunjungan</div>
+          <div class="stat-value" id="totalVisitsDisplay">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Klik Direct Link Monetag</div>
+          <div class="stat-value" id="directLinkClicksDisplay">0</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="danaAccountInput">Nomor DANA / Rekening Pencairan Pemilik</label>
+          <input type="text" id="danaAccountInput" value="081937143398" />
+        </div>
+        <div class="field-group">
+          <label for="monetagLinkInput">Direct Link Monetag Aktif</label>
+          <input type="text" id="monetagLinkInput" value="https://uplcm.com/4/12443458" />
+        </div>
+      </div>
+
+      <div class="log-box" id="activityLogList"></div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-save" onclick="saveOwnerConfig()">Simpan Pengaturan Pemilik</button>
+        <button type="button" class="btn btn-withdraw" onclick="requestCoinWithdraw()">Ajukan Pencairan Saldo Koin</button>
+        <button type="button" class="btn btn-reset" onclick="resetCoinRecords()">Reset Data Koin</button>
+        <button type="button" class="btn btn-close" onclick="toggleOwnerPanel(false)">Tutup Panel</button>
+        <a class="btn btn-link" href="https://uplcm.com/4/12443458" target="_blank" rel="noopener noreferrer" onclick="recordDirectLinkClick()">Buka Direct Link / Unduh PDF</a>
+      </div>
+
+      <div class="status-note" id="statusMessage"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "bfk_owner_dashboard_state_v1";
+    const DEFAULT_LINK = "https://uplcm.com/4/12443458";
+    const DEFAULT_DANA = "081937143398";
+    const COIN_PER_VISIT = 10;
+    const RUPIAH_PER_COIN = 10;
+
+    function nowClock() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, "0");
+      return `${p(d.getHours())}.${p(d.getMinutes())}.${p(d.getSeconds())}`;
+    }
+
+    function fmtRp(val) {
+      return "Rp " + Number(val || 0).toLocaleString("id-ID");
+    }
+
+    function getInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          return {
+            coins: Number(data.coins || 0),
+            visits: Number(data.visits || 0),
+            directClicks: Number(data.directClicks || 0),
+            dana: data.dana || DEFAULT_DANA,
+            directLink: data.directLink || DEFAULT_LINK,
+            logs: Array.isArray(data.logs) ? data.logs : []
+          };
+        }
+      } catch (err) {}
+
+      return {
+        coins: 0,
+        visits: 0,
+        directClicks: 0,
+        dana: DEFAULT_DANA,
+        directLink: DEFAULT_LINK,
+        logs: []
+      };
+    }
+
+    const appState = getInitialState();
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {}
+    }
+
+    function pushLog(msg) {
+      appState.logs.unshift({ msg, time: nowClock() });
+      if (appState.logs.length > 40) {
+        appState.logs = appState.logs.slice(0, 40);
       }
+    }
 
-      if (elLogList) {
-        elLogList.innerHTML = state.logs
-          .map(function (item) {
-            const safeText = String(item.text)
-              .replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;");
-            return (
-              '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #eef2f7;font-size:13px;">' +
-              "<span>" + safeText + "</span>" +
-              '<span style="color:#64748b;font-variant-numeric:tabular-nums;">' + item.time + "</span>" +
-              "</div>"
-            );
-          })
-          .join("");
+    function setNotice(text) {
+      const el = document.getElementById("statusMessage");
+      if (el) el.textContent = text;
+    }
+
+    function renderAll() {
+      const estRp = appState.coins * RUPIAH_PER_COIN;
+      document.getElementById("totalCoinsDisplay").textContent = appState.coins;
+      document.getElementById("headerCoinBadge").textContent = `Koin Pemilik: ${appState.coins}`;
+      document.getElementById("estRupiahDisplay").textContent = fmtRp(estRp);
+      document.getElementById("totalVisitsDisplay").textContent = appState.visits;
+      document.getElementById("directLinkClicksDisplay").textContent = appState.directClicks;
+      document.getElementById("directLinkText").textContent = appState.directLink;
+
+      const danaInput = document.getElementById("danaAccountInput");
+      const linkInput = document.getElementById("monetagLinkInput");
+      if (document.activeElement !== danaInput) danaInput.value = appState.dana;
+      if (document.activeElement !== linkInput) linkInput.value = appState.directLink;
+
+      const logContainer = document.getElementById("activityLogList");
+      logContainer.innerHTML = appState.logs
+        .map(
+          (item) =>
+            `<div class="log-row"><span>${item.msg}</span><span class="log-time">${item.time}</span></div>`
+        )
+        .join("");
+    }
+
+    function toggleOwnerPanel(forceState) {
+      const card = document.getElementById("ownerPanelCard");
+      if (typeof forceState === "boolean") {
+        card.style.display = forceState ? "block" : "none";
+        return;
       }
-    } catch (_) {}
-  };
+      card.style.display = card.style.display === "none" ? "block" : "none";
+    }
 
-  window.saveOwnerSettings = function () {
-    try {
-      const elDanaInput = document.getElementById("ownerDanaInput");
-      const elLinkInput = document.getElementById("ownerDirectLinkInput");
+    function saveOwnerConfig() {
+      const danaVal = document.getElementById("danaAccountInput").value.trim();
+      const linkVal = document.getElementById("monetagLinkInput").value.trim();
+      if (danaVal) appState.dana = danaVal;
+      if (linkVal) appState.directLink = linkVal;
+      pushLog("Pengaturan Pemilik Disimpan");
+      persistState();
+      renderAll();
+      setNotice("Pengaturan pemilik dan Direct Link berhasil disimpan.");
+    }
 
-      if (elDanaInput && elDanaInput.value.trim()) {
-        state.danaNumber = elDanaInput.value.trim();
-      }
-      if (elLinkInput && elLinkInput.value.trim()) {
-        state.directLink = elLinkInput.value.trim();
-      }
+    function recordDirectLinkClick() {
+      appState.directClicks += 1;
+      pushLog("Klik Direct Link Monetag");
+      persistState();
+      renderAll();
+    }
 
-      addLog("Pengaturan Pemilik & Direct Link Disimpan");
-      saveState();
-      window.renderOwnerDashboard();
-    } catch (_) {}
-  };
+    function requestCoinWithdraw() {
+      const estRp = appState.coins * RUPIAH_PER_COIN;
+      pushLog(`Pengajuan Pencairan (${fmtRp(estRp)} ke ${appState.dana})`);
+      persistState();
+      renderAll();
+      setNotice(`Catatan pengajuan pencairan ${fmtRp(estRp)} ke nomor DANA ${appState.dana} tersimpan. Saldo iklan asli diproses melalui akun Monetag.`);
+    }
 
-  window.resetOwnerCoinData = function () {
-    try {
-      state = Object.assign({}, defaultState, {
-        danaNumber: state.danaNumber,
-        directLink: state.directLink,
-        visits: 1,
-        logs: [{ text: "Data Koin & Klik Direset", time: formatTimeNow() }]
-      });
-      saveState();
-      window.renderOwnerDashboard();
-    } catch (_) {}
-  };
+    function resetCoinRecords() {
+      appState.coins = 0;
+      appState.visits = 0;
+      appState.directClicks = 0;
+      appState.logs = [{ msg: "Data Koin Direset", time: nowClock() }];
+      persistState();
+      renderAll();
+      setNotice("Data koin, kunjungan, dan klik berhasil direset.");
+    }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", window.renderOwnerDashboard);
-  } else {
-    window.renderOwnerDashboard();
-  }
-})();
-</script>
+    appState.visits += 1;
+    appState.coins += COIN_PER_VISIT;
+    pushLog(`+${COIN_PER_VISIT} Koin — Pengunjung Membuka Aplikasi Web`);
+    persistState();
+    renderAll();
+  </script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   const DEFAULT_DANA = "081937143398";
   const COIN_PER_CLICK = 10;
   const RUPIAH_PER_COIN = 10;
-  const COOLDOWN_MS = 45000; // Jeda 45 detik antar klik berhadiah
+  const COOLDOWN_MS = 45000;
 
   const defaultState = {
     coins: 0,
@@ -16,6 +16,20 @@
     lastRewardAt: 0,
     logs: []
   };
+
+  function safeStorageGet(store, key) {
+    try {
+      return store.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(store, key, value) {
+    try {
+      store.setItem(key, value);
+    } catch (_) {}
+  }
 
   function formatTimeNow() {
     const now = new Date();
@@ -29,147 +43,160 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { ...defaultState };
+      const raw = safeStorageGet(localStorage, STORAGE_KEY);
+      if (!raw) return Object.assign({}, defaultState, { logs: [] });
       const parsed = JSON.parse(raw);
-      return {
-        ...defaultState,
-        ...parsed,
-        directLink: parsed.directLink && parsed.directLink.trim()
-          ? parsed.directLink.trim()
-          : DEFAULT_DIRECT_LINK,
-        danaNumber: parsed.danaNumber && parsed.danaNumber.trim()
-          ? parsed.danaNumber.trim()
-          : DEFAULT_DANA,
-        logs: Array.isArray(parsed.logs) ? parsed.logs : []
-      };
-    } catch (e) {
-      return { ...defaultState };
+      return Object.assign({}, defaultState, parsed, {
+        directLink:
+          parsed && typeof parsed.directLink === "string" && parsed.directLink.trim()
+            ? parsed.directLink.trim()
+            : DEFAULT_DIRECT_LINK,
+        danaNumber:
+          parsed && typeof parsed.danaNumber === "string" && parsed.danaNumber.trim()
+            ? parsed.danaNumber.trim()
+            : DEFAULT_DANA,
+        logs: parsed && Array.isArray(parsed.logs) ? parsed.logs.slice(0, 50) : []
+      });
+    } catch (_) {
+      return Object.assign({}, defaultState, { logs: [] });
     }
-  }
-
-  function saveState(state) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
   let state = loadState();
 
+  function saveState() {
+    safeStorageSet(localStorage, STORAGE_KEY, JSON.stringify(state));
+  }
+
   function addLog(text) {
-    state.logs.unshift({
-      text,
-      time: formatTimeNow()
-    });
+    state.logs.unshift({ text: String(text), time: formatTimeNow() });
     if (state.logs.length > 50) {
       state.logs = state.logs.slice(0, 50);
     }
   }
 
-  // Catat kunjungan sekali per sesi tab/browser
-  if (!sessionStorage.getItem("bfk_session_counted")) {
-    sessionStorage.setItem("bfk_session_counted", "1");
-    state.visits += 1;
+  if (!safeStorageGet(sessionStorage, "bfk_session_counted")) {
+    safeStorageSet(sessionStorage, "bfk_session_counted", "1");
+    state.visits = Number(state.visits || 0) + 1;
     addLog("Kunjungan Aplikasi Web Tercatat (Tanpa Koin Otomatis)");
-    saveState(state);
+    saveState();
   }
 
-  // Fungsi utama saat tombol / fitur memicu Monetag Direct Link
-  window.triggerMonetagDirectLink = function (labelAksi = "Interaksi Direct Link") {
-    const targetUrl = state.directLink || DEFAULT_DIRECT_LINK;
-    const now = Date.now();
-    const sisaDetik = Math.ceil((COOLDOWN_MS - (now - state.lastRewardAt)) / 1000);
+  window.triggerMonetagDirectLink = function (labelAksi) {
+    try {
+      const actionLabel = labelAksi || "Interaksi Direct Link";
+      const targetUrl = state.directLink || DEFAULT_DIRECT_LINK;
+      const now = Date.now();
+      const elapsed = now - Number(state.lastRewardAt || 0);
 
-    state.directClicks += 1;
+      state.directClicks = Number(state.directClicks || 0) + 1;
 
-    if (now - state.lastRewardAt >= COOLDOWN_MS) {
-      state.coins += COIN_PER_CLICK;
-      state.lastRewardAt = now;
-      addLog(`+${COIN_PER_CLICK} Koin — Klik Direct Link (${labelAksi})`);
-    } else {
-      addLog(`Klik Direct Link (${labelAksi}) — Jeda koin aktif (${sisaDetik}d)`);
-    }
+      if (elapsed >= COOLDOWN_MS) {
+        state.coins = Number(state.coins || 0) + COIN_PER_CLICK;
+        state.lastRewardAt = now;
+        addLog(`+${COIN_PER_CLICK} Koin — Klik Direct Link (${actionLabel})`);
+      } else {
+        const sisaDetik = Math.max(1, Math.ceil((COOLDOWN_MS - elapsed) / 1000));
+        addLog(`Klik Direct Link (${actionLabel}) — Jeda koin aktif (${sisaDetik}d)`);
+      }
 
-    saveState(state);
-    renderOwnerDashboard();
-
-    // Buka Direct Link di tab baru
-    window.open(targetUrl, "_blank", "noopener,noreferrer");
+      saveState();
+      window.renderOwnerDashboard();
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    } catch (_) {}
   };
 
-  // Hubungkan otomatis elemen yang punya atribut data-monetag-action="..."
   document.addEventListener("click", function (event) {
-    const triggerEl = event.target.closest("[data-monetag-action]");
-    if (!triggerEl) return;
-    event.preventDefault();
-    const actionName = triggerEl.getAttribute("data-monetag-action") || "Tombol Aksi";
-    window.triggerMonetagDirectLink(actionName);
+    try {
+      if (!event || !event.target || typeof event.target.closest !== "function") return;
+      const triggerEl = event.target.closest("[data-monetag-action]");
+      if (!triggerEl) return;
+      event.preventDefault();
+      const actionName = triggerEl.getAttribute("data-monetag-action") || "Tombol Aksi";
+      window.triggerMonetagDirectLink(actionName);
+    } catch (_) {}
   });
 
   window.renderOwnerDashboard = function () {
-    const estRupiah = state.coins * RUPIAH_PER_COIN;
+    try {
+      const estRupiah = Number(state.coins || 0) * RUPIAH_PER_COIN;
 
-    const elCoins = document.getElementById("ownerCoinsValue");
-    const elHeaderCoins = document.getElementById("headerOwnerCoins");
-    const elRupiah = document.getElementById("ownerEstRupiah");
-    const elVisits = document.getElementById("ownerTotalVisits");
-    const elClicks = document.getElementById("ownerDirectClicks");
-    const elDanaInput = document.getElementById("ownerDanaInput");
-    const elLinkInput = document.getElementById("ownerDirectLinkInput");
-    const elLogList = document.getElementById("ownerActivityLogs");
+      const elCoins = document.getElementById("ownerCoinsValue");
+      const elHeaderCoins = document.getElementById("headerOwnerCoins");
+      const elRupiah = document.getElementById("ownerEstRupiah");
+      const elVisits = document.getElementById("ownerTotalVisits");
+      const elClicks = document.getElementById("ownerDirectClicks");
+      const elDanaInput = document.getElementById("ownerDanaInput");
+      const elLinkInput = document.getElementById("ownerDirectLinkInput");
+      const elLogList = document.getElementById("ownerActivityLogs");
 
-    if (elCoins) elCoins.textContent = state.coins;
-    if (elHeaderCoins) elHeaderCoins.textContent = `Koin Pemilik: ${state.coins}`;
-    if (elRupiah) elRupiah.textContent = formatRupiah(estRupiah);
-    if (elVisits) elVisits.textContent = state.visits;
-    if (elClicks) elClicks.textContent = state.directClicks;
-    if (elDanaInput && document.activeElement !== elDanaInput) {
-      elDanaInput.value = state.danaNumber;
-    }
-    if (elLinkInput && document.activeElement !== elLinkInput) {
-      elLinkInput.value = state.directLink;
-    }
+      if (elCoins) elCoins.textContent = String(state.coins);
+      if (elHeaderCoins) elHeaderCoins.textContent = `Koin Pemilik: ${state.coins}`;
+      if (elRupiah) elRupiah.textContent = formatRupiah(estRupiah);
+      if (elVisits) elVisits.textContent = String(state.visits);
+      if (elClicks) elClicks.textContent = String(state.directClicks);
 
-    if (elLogList) {
-      elLogList.innerHTML = state.logs
-        .map(
-          (item) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #eef2f7;font-size:13px;">
-            <span>${item.text}</span>
-            <span style="color:#64748b;font-variant-numeric:tabular-nums;">${item.time}</span>
-          </div>`
-        )
-        .join("");
-    }
+      if (elDanaInput && document.activeElement !== elDanaInput) {
+        elDanaInput.value = state.danaNumber;
+      }
+      if (elLinkInput && document.activeElement !== elLinkInput) {
+        elLinkInput.value = state.directLink;
+      }
+
+      if (elLogList) {
+        elLogList.innerHTML = state.logs
+          .map(function (item) {
+            const safeText = String(item.text)
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            return (
+              '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #eef2f7;font-size:13px;">' +
+              "<span>" + safeText + "</span>" +
+              '<span style="color:#64748b;font-variant-numeric:tabular-nums;">' + item.time + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+    } catch (_) {}
   };
 
   window.saveOwnerSettings = function () {
-    const elDanaInput = document.getElementById("ownerDanaInput");
-    const elLinkInput = document.getElementById("ownerDirectLinkInput");
+    try {
+      const elDanaInput = document.getElementById("ownerDanaInput");
+      const elLinkInput = document.getElementById("ownerDirectLinkInput");
 
-    if (elDanaInput && elDanaInput.value.trim()) {
-      state.danaNumber = elDanaInput.value.trim();
-    }
-    if (elLinkInput && elLinkInput.value.trim()) {
-      state.directLink = elLinkInput.value.trim();
-    }
+      if (elDanaInput && elDanaInput.value.trim()) {
+        state.danaNumber = elDanaInput.value.trim();
+      }
+      if (elLinkInput && elLinkInput.value.trim()) {
+        state.directLink = elLinkInput.value.trim();
+      }
 
-    addLog("Pengaturan Pemilik & Direct Link Disimpan");
-    saveState(state);
-    renderOwnerDashboard();
+      addLog("Pengaturan Pemilik & Direct Link Disimpan");
+      saveState();
+      window.renderOwnerDashboard();
+    } catch (_) {}
   };
 
   window.resetOwnerCoinData = function () {
-    state = {
-      ...defaultState,
-      danaNumber: state.danaNumber,
-      directLink: state.directLink,
-      visits: 1,
-      logs: [{ text: "Data Koin & Klik Direset", time: formatTimeNow() }]
-    };
-    saveState(state);
-    renderOwnerDashboard();
+    try {
+      state = Object.assign({}, defaultState, {
+        danaNumber: state.danaNumber,
+        directLink: state.directLink,
+        visits: 1,
+        logs: [{ text: "Data Koin & Klik Direset", time: formatTimeNow() }]
+      });
+      saveState();
+      window.renderOwnerDashboard();
+    } catch (_) {}
   };
 
-  document.addEventListener("DOMContentLoaded", renderOwnerDashboard);
-  renderOwnerDashboard();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.renderOwnerDashboard);
+  } else {
+    window.renderOwnerDashboard();
+  }
 })();
 </script>
